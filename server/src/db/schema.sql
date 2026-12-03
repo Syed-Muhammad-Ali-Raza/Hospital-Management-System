@@ -1,5 +1,5 @@
 -- ============================================================
--- MediCore Hospital Management System - PostgreSQL Schema
+-- Syed Medical Core Hospital Management System - PostgreSQL Schema
 -- ============================================================
 -- Safe to run on a fresh development database. It drops existing
 -- tables owned by this application before recreating them.

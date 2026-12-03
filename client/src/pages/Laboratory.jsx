@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   Activity, Beaker, Check, ClipboardList, Download, FlaskConical, Pencil, Plus, Search,
   TestTube2, Trash2, TriangleAlert, UserRound,
@@ -51,6 +52,14 @@ export default function Laboratory() {
     const timer = setTimeout(() => setDebounced(search), 300);
     return () => clearTimeout(timer);
   }, [search]);
+
+  useEffect(() => {
+    const q = searchParams.get('search');
+    if (q) {
+      setSearch(q); setDebounced(q);
+      const next = new URLSearchParams(searchParams); next.delete('search'); setSearchParams(next, { replace: true });
+    }
+  }, [searchParams, setSearchParams]);
 
   useEffect(() => {
     Promise.all([

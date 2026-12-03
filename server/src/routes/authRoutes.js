@@ -1,9 +1,9 @@
 import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
-import { login, me, changePassword, logout } from '../controllers/authController.js';
+import { login, me, updateProfile, getActivity, changePassword, logout } from '../controllers/authController.js';
 import { authenticate } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
-import { loginSchema, changePasswordSchema } from '../validators/schemas.js';
+import { loginSchema, profileUpdateSchema, changePasswordSchema } from '../validators/schemas.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 
 const router = Router();
@@ -18,6 +18,8 @@ const loginLimiter = rateLimit({
 
 router.post('/login', loginLimiter, validate({ body: loginSchema }), asyncHandler(login));
 router.get('/me', authenticate, asyncHandler(me));
+router.put('/profile', authenticate, validate({ body: profileUpdateSchema }), asyncHandler(updateProfile));
+router.get('/activity', authenticate, asyncHandler(getActivity));
 router.post('/change-password', authenticate, validate({ body: changePasswordSchema }), asyncHandler(changePassword));
 router.post('/logout', authenticate, asyncHandler(logout));
 

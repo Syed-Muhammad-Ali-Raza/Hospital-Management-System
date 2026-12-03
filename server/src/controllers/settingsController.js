@@ -133,14 +133,14 @@ export async function backupDatabase(req, res) {
     tables[table] = rows;
   }
   const payload = {
-    application: 'MediCore HMS',
+    application: 'Syed Medical Core',
     version: 1,
     exported_at: new Date().toISOString(),
     exported_by: `${req.user.first_name} ${req.user.last_name}`,
     tables,
   };
   await auditFromRequest(req, 'backup', 'settings', null, { tables: BACKUP_TABLES.length });
-  const filename = `medicore-backup-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.json`;
+  const filename = `smc-backup-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.json`;
   res.setHeader('Content-Type', 'application/json');
   res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
   res.send(JSON.stringify(payload, null, 2));

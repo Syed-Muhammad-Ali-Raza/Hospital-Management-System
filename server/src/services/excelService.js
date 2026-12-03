@@ -2,7 +2,7 @@ import ExcelJS from 'exceljs';
 
 export async function sendExcel(res, { title, columns, rows, filename = 'report.xlsx', meta = [] }) {
   const workbook = new ExcelJS.Workbook();
-  workbook.creator = 'MediCore HMS';
+  workbook.creator = 'Syed Medical Core';
   workbook.created = new Date();
   const sheet = workbook.addWorksheet(title.slice(0, 31));
 

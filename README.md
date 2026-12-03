@@ -1,6 +1,6 @@
-# MediCore HMS
+# Syed Medical Core
 
-A complete, production-shaped hospital management system for a multi-department clinic or hospital. MediCore covers the full patient journey — registration, scheduling, outpatient and inpatient care, pharmacy, diagnostics, billing, inventory and analytics — behind a role-based admin workspace.
+A complete, production-shaped hospital management system for a multi-department clinic or hospital. SYED MEDICAL CORE covers the full patient journey — registration, scheduling, outpatient and inpatient care, pharmacy, diagnostics, billing, inventory and analytics — behind a role-based admin workspace.
 
 The interface uses a **clinical editorial** design language: deep evergreen navigation (`#082f2a`), a warm bone canvas (`#f4f6f0`), lime accents, Manrope display type and DM Mono for codes and figures. It is intentionally not a stock dashboard template.
 
@@ -441,7 +441,7 @@ UPLOAD_DIR=uploads
 MAX_UPLOAD_MB=5
 
 # Hospital defaults (used by seed data)
-SEED_ADMIN_EMAIL=admin@medicore.local
+SEED_ADMIN_EMAIL=admin@smc.local
 SEED_PASSWORD=Password@123
 ```
 
@@ -462,13 +462,13 @@ All demo accounts use the password **`Password@123`**.
 
 | Role | Email |
 | --- | --- |
-| Administrator | `admin@medicore.local` |
-| Doctor | `doctor@medicore.local` |
-| Nurse | `nurse@medicore.local` |
-| Receptionist | `reception@medicore.local` |
-| Pharmacist | `pharmacy@medicore.local` |
-| Lab Technician | `lab@medicore.local` |
-| Accountant | `accounts@medicore.local` |
+| Administrator | `admin@smc.local` |
+| Doctor | `doctor@smc.local` |
+| Nurse | `nurse@smc.local` |
+| Receptionist | `reception@smc.local` |
+| Pharmacist | `pharmacy@smc.local` |
+| Lab Technician | `lab@smc.local` |
+| Accountant | `accounts@smc.local` |
 
 The seed also creates additional doctors and nurses, departments, 14 patients, doctor schedules, appointments, wards/rooms/beds, admissions, OPD visits, prescriptions, medicines, suppliers, purchases, lab tests/requests, invoices/payments, inventory items/vendors/transactions, shifts, attendance, hospital settings, the permission matrix and initial audit events.
 

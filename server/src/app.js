@@ -24,6 +24,7 @@ import billingRoutes from './routes/billingRoutes.js';
 import inventoryRoutes from './routes/inventoryRoutes.js';
 import reportRoutes from './routes/reportRoutes.js';
 import settingsRoutes from './routes/settingsRoutes.js';
+import searchRoutes from './routes/searchRoutes.js';
 
 export const app = express();
 
@@ -45,7 +46,7 @@ app.use('/uploads', express.static(uploadsRoot, {
 }));
 
 app.get('/api/health', (_req, res) => {
-  res.json({ success: true, service: 'MediCore HMS API', version: '1.0.0', time: new Date().toISOString() });
+  res.json({ success: true, service: 'Syed Medical Core API', version: '1.0.0', time: new Date().toISOString() });
 });
 
 app.use('/api/auth', authRoutes);
@@ -66,6 +67,7 @@ app.use('/api/billing', billingRoutes);
 app.use('/api/inventory', inventoryRoutes);
 app.use('/api/reports', reportRoutes);
 app.use('/api/settings', settingsRoutes);
+app.use('/api/search', searchRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

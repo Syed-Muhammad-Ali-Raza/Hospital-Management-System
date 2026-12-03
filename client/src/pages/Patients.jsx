@@ -35,11 +35,21 @@ export default function Patients() {
   }, [search]);
 
   useEffect(() => {
-    if (searchParams.get('new') === '1') {
+    const searchQuery = searchParams.get('search');
+    const shouldOpenNew = searchParams.get('new') === '1';
+    if (searchQuery) {
+      setSearch(searchQuery);
+      setDebounced(searchQuery);
+    }
+    if (shouldOpenNew) {
       setEditing(null);
       setFormOpen(true);
-      searchParams.delete('new');
-      setSearchParams(searchParams, { replace: true });
+    }
+    if (searchQuery || shouldOpenNew) {
+      const next = new URLSearchParams(searchParams);
+      next.delete('new');
+      next.delete('search');
+      setSearchParams(next, { replace: true });
     }
   }, [searchParams, setSearchParams]);
 

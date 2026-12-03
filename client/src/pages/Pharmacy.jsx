@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   AlertTriangle, ArrowDownToLine, ArrowUpFromLine, CalendarClock, Check, ChevronRight,
   ClipboardList, Package2, Pencil, Pill, Plus, Search, ShoppingCart, Trash2, Truck, X,
@@ -20,7 +21,8 @@ const emptyMedicine = {
 const emptySupplier = { name: '', contact_person: '', phone: '', email: '', address: '', tax_number: '', status: 'active' };
 
 export default function Pharmacy() {
-  const [tab, setTab] = useState('prescriptions');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [tab, setTab] = useState(() => searchParams.get('tab') || 'prescriptions');
   const [prescriptions, setPrescriptions] = useState([]);
   const [prescriptionPage, setPrescriptionPage] = useState(1);
   const [prescriptionPagination, setPrescriptionPagination] = useState(null);
@@ -58,6 +60,16 @@ export default function Pharmacy() {
   useEffect(() => { setPrescriptionPage(1); }, [prescriptionStatus]);
 
   useEffect(() => { setMedicinePage(1); }, [debouncedSearch]);
+
+  useEffect(() => {
+    const q = searchParams.get('search');
+    const tabQ = searchParams.get('tab');
+    if (tabQ) setTab(tabQ);
+    if (q) { setMedicineSearch(q); setDebouncedSearch(q); }
+    if (q || tabQ) {
+      const next = new URLSearchParams(searchParams); next.delete('search'); next.delete('tab'); setSearchParams(next, { replace: true });
+    }
+  }, [searchParams, setSearchParams]);
 
   useEffect(() => {
     api.get('/pharmacy/medicines/alerts').then((response) => setAlerts(response.data.data)).catch(() => {});

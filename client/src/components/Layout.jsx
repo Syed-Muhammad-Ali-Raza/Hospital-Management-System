@@ -1,15 +1,16 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
-  Activity, BedDouble, Bell, Building2, CalendarDays, ChevronDown, ClipboardList,
+  Activity, BedDouble, Bell, CalendarClock, CalendarDays, ChevronDown, ClipboardList,
   FlaskConical, LayoutDashboard, LogOut, Menu, Package, Pill, Receipt, Search,
   Settings, ShieldCheck, Stethoscope, Users, X, HeartPulse, ArrowUpRight,
+  UserRound, Command,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
-import { api } from '../lib/api';
+import { api, apiError } from '../lib/api';
 import { cx, fullName, roleLabel } from '../lib/format';
-import { Avatar } from './ui';
+import { Avatar, Badge } from './ui';
 
 const navSections = [
   {
@@ -51,6 +52,15 @@ const navSections = [
   },
 ];
 
+const SEARCH_ICONS = {
+  patient: Users,
+  doctor: Stethoscope,
+  appointment: CalendarDays,
+  invoice: Receipt,
+  medicine: Pill,
+  lab: FlaskConical,
+};
+
 function BrandMark({ compact = false }) {
   return (
     <div className="flex items-center gap-3">
@@ -59,12 +69,19 @@ function BrandMark({ compact = false }) {
       </span>
       {!compact ? (
         <div>
-          <p className="text-[15px] font-extrabold tracking-[-0.02em] text-white">MediCore</p>
+          <p className="text-[15px] font-extrabold tracking-[-0.02em] text-white">Syed Medical Core</p>
           <p className="text-[9px] font-bold uppercase tracking-[0.22em] text-brand-200/70">Hospital OS</p>
         </div>
       ) : null}
     </div>
   );
+}
+
+function alertTarget(item) {
+  if (item.kind === 'stock' || item.kind === 'expiring') return '/pharmacy';
+  if (item.kind === 'lab') return '/laboratory';
+  if (item.kind === 'invoice') return '/billing';
+  return '/';
 }
 
 export default function Layout() {
@@ -73,6 +90,7 @@ export default function Layout() {
   const [userMenu, setUserMenu] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [alerts, setAlerts] = useState(null);
+  const [searchOpen, setSearchOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -96,9 +114,28 @@ export default function Layout() {
     return () => { active = false; };
   }, [can, location.pathname]);
 
-  const alertCount = alerts
-    ? alerts.lowStock.length + alerts.pendingLabs.length + alerts.unpaidInvoices.length
-    : 0;
+  useEffect(() => {
+    function onKeyDown(event) {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setSearchOpen((value) => !value);
+      }
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const alertItems = useMemo(() => {
+    if (!alerts) return [];
+    return [
+      ...(alerts.lowStock || []).map((item) => ({ key: `stock-${item.id}`, kind: 'stock', icon: Pill, tone: 'amber', title: `${item.name} is low`, detail: `${item.stock_quantity} ${item.unit || 'units'} left · reorder at ${item.reorder_level}` })),
+      ...(alerts.expiring || []).map((item) => ({ key: `exp-${item.id}`, kind: 'expiring', icon: CalendarClock, tone: 'orange', title: `${item.name} expiring soon`, detail: `Expires ${item.expiry_date} · ${item.stock_quantity} in stock` })),
+      ...(alerts.pendingLabs || []).map((item) => ({ key: `lab-${item.id}`, kind: 'lab', icon: FlaskConical, tone: 'sky', title: `Lab ${item.request_no}`, detail: `${item.patient_name} · ${item.status}` })),
+      ...(alerts.unpaidInvoices || []).map((item) => ({ key: `inv-${item.id}`, kind: 'invoice', icon: Receipt, tone: 'rose', title: `Invoice ${item.invoice_no} unpaid`, detail: `${item.patient_name} · balance ${Number(item.balance).toFixed(2)}` })),
+    ];
+  }, [alerts]);
+
+  const alertCount = alertItems.length;
 
   const currentLabel = useMemo(() => {
     for (const section of navSections) {
@@ -106,6 +143,7 @@ export default function Layout() {
         if (item.end ? location.pathname === item.to : location.pathname.startsWith(item.to)) return item.label;
       }
     }
+    if (location.pathname.startsWith('/profile')) return 'My profile';
     return 'Workspace';
   }, [location.pathname]);
 
@@ -113,6 +151,12 @@ export default function Layout() {
     await logout();
     toast.success('Signed out securely');
     navigate('/login');
+  }
+
+  function openSearch() {
+    setNotificationsOpen(false);
+    setUserMenu(false);
+    setSearchOpen(true);
   }
 
   return (
@@ -142,24 +186,28 @@ export default function Layout() {
               <Menu className="h-5 w-5" />
             </button>
             <div className="hidden items-center gap-2 text-xs font-bold text-slate-400 sm:flex">
-              <span className="uppercase tracking-[0.16em]">MediCore</span>
+              <span className="uppercase tracking-[0.16em]">Syed Medical Core</span>
               <span className="text-slate-300">/</span>
               <span className="text-slate-700">{currentLabel}</span>
             </div>
             <div className="ml-auto flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => navigate('/patients')}
+                onClick={openSearch}
                 className="hidden h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-400 transition hover:border-slate-300 md:flex"
               >
                 <Search className="h-4 w-4" />
-                Quick find patient
-                <span className="ml-8 rounded-md border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[9px] font-bold text-slate-400">⌘K</span>
+                Search patients, doctors, records
+                <span className="ml-6 inline-flex items-center gap-0.5 rounded-md border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[9px] font-bold text-slate-400"><Command className="h-2.5 w-2.5" />K</span>
               </button>
+              <button type="button" onClick={openSearch} className="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 bg-white text-slate-500 md:hidden">
+                <Search className="h-4 w-4" />
+              </button>
+
               <div className="relative">
                 <button
                   type="button"
-                  onClick={() => setNotificationsOpen((value) => !value)}
+                  onClick={() => { setUserMenu(false); setNotificationsOpen((value) => !value); }}
                   className="relative grid h-10 w-10 place-items-center rounded-xl border border-slate-200 bg-white text-slate-500 transition hover:border-slate-300"
                 >
                   <Bell className="h-[18px] w-[18px]" />
@@ -169,31 +217,28 @@ export default function Layout() {
                     </span>
                   ) : null}
                 </button>
-                {notificationsOpen && alerts ? (
-                  <div className="absolute right-0 top-12 w-[330px] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-soft">
+                {notificationsOpen ? (
+                  <div className="absolute right-0 top-12 w-[340px] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-soft">
                     <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
                       <p className="text-sm font-extrabold text-slate-800">Operational alerts</p>
                       <span className="rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-extrabold text-rose-600">{alertCount} open</span>
                     </div>
                     <div className="max-h-[360px] overflow-y-auto p-2">
-                      {alerts.lowStock.slice(0, 3).map((item) => (
-                        <AlertRow key={`stock-${item.id}`} icon={Pill} tone="amber" title={`${item.name} is low`} detail={`${item.stock_quantity} ${item.unit || 'units'} left · reorder at ${item.reorder_level}`} />
-                      ))}
-                      {alerts.pendingLabs.slice(0, 3).map((item) => (
-                        <AlertRow key={`lab-${item.id}`} icon={FlaskConical} tone="sky" title={`Lab ${item.request_no}`} detail={`${item.patient_name} · ${item.status}`} />
-                      ))}
-                      {alerts.unpaidInvoices.slice(0, 3).map((item) => (
-                        <AlertRow key={`inv-${item.id}`} icon={Receipt} tone="rose" title={`Invoice ${item.invoice_no} unpaid`} detail={`${item.patient_name} · balance ${Number(item.balance).toFixed(2)}`} />
+                      {alertItems.slice(0, 8).map((item) => (
+                        <button key={item.key} type="button" onClick={() => { setNotificationsOpen(false); navigate(alertTarget(item)); }} className="w-full text-left">
+                          <AlertRow icon={item.icon} tone={item.tone} title={item.title} detail={item.detail} />
+                        </button>
                       ))}
                       {alertCount === 0 ? <p className="px-4 py-8 text-center text-sm text-slate-400">All clear. No operational alerts.</p> : null}
                     </div>
                   </div>
                 ) : null}
               </div>
+
               <div className="relative">
                 <button
                   type="button"
-                  onClick={() => setUserMenu((value) => !value)}
+                  onClick={() => { setNotificationsOpen(false); setUserMenu((value) => !value); }}
                   className="flex h-10 items-center gap-2.5 rounded-xl border border-slate-200 bg-white pl-1.5 pr-2.5 transition hover:border-slate-300"
                 >
                   <Avatar first={user?.first_name} last={user?.last_name} size="xs" />
@@ -213,9 +258,12 @@ export default function Layout() {
                       </span>
                     </div>
                     <div className="p-1.5">
+                      <button type="button" onClick={() => navigate('/profile')} className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50">
+                        <UserRound className="h-4 w-4" /> My profile
+                      </button>
                       {can('settings', 'view') ? (
                         <button type="button" onClick={() => navigate('/settings')} className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50">
-                          <Settings className="h-4 w-4" /> Account & settings
+                          <Settings className="h-4 w-4" /> System settings
                         </button>
                       ) : null}
                       <button type="button" onClick={handleLogout} className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-rose-600 hover:bg-rose-50">
@@ -232,6 +280,8 @@ export default function Layout() {
           <Outlet />
         </main>
       </div>
+
+      <CommandPalette open={searchOpen} onClose={() => setSearchOpen(false)} />
     </div>
   );
 }
@@ -295,7 +345,7 @@ function SidebarContent({ sections, user, onLogout }) {
         </div>
       </div>
       <div className="border-t border-white/[0.06] px-5 py-3">
-        <p className="text-[9px] font-semibold tracking-wide text-white/25">MediCore HMS v1.0 · Built for care teams</p>
+        <p className="text-[9px] font-semibold tracking-wide text-white/25">Syed Medical Core v1.1 · Built for care teams</p>
       </div>
     </>
   );
@@ -317,6 +367,133 @@ function AlertRow({ icon: Icon, tone, title, detail }) {
         <p className="mt-0.5 truncate text-[11px] text-slate-500">{detail}</p>
       </div>
       <ArrowUpRight className="mt-1 h-3.5 w-3.5 shrink-0 text-slate-300" />
+    </div>
+  );
+}
+
+function CommandPalette({ open, onClose }) {
+  const [query, setQuery] = useState('');
+  const [results, setResults] = useState({ groups: [], total: 0 });
+  const [loading, setLoading] = useState(false);
+  const [active, setActive] = useState(0);
+  const inputRef = useRef(null);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!open) return;
+    setQuery('');
+    setResults({ groups: [], total: 0 });
+    setActive(0);
+    const timer = setTimeout(() => inputRef.current?.focus(), 20);
+    return () => clearTimeout(timer);
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    function onKeyDown(event) {
+      if (event.key === 'Escape') onClose();
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open, onClose]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const q = query.trim();
+    if (q.length < 2) {
+      setResults({ groups: [], total: 0 });
+      setLoading(false);
+      return undefined;
+    }
+    setLoading(true);
+    const timer = setTimeout(() => {
+      api.get('/search', { params: { q } })
+        .then((response) => { setResults(response.data.data || { groups: [], total: 0 }); setActive(0); })
+        .catch((error) => toast.error(apiError(error, 'Search failed')))
+        .finally(() => setLoading(false));
+    }, 220);
+    return () => clearTimeout(timer);
+  }, [open, query]);
+
+  const flat = useMemo(() => results.groups.flatMap((group) => group.items.map((item) => ({ ...item, group: group.label }))), [results]);
+
+  function navigateTo(item) {
+    const routes = {
+      patient: `/patients/${item.id}`,
+      doctor: `/staff?search=${encodeURIComponent(item.search || item.title)}`,
+      appointment: `/appointments?search=${encodeURIComponent(item.search || item.title)}`,
+      invoice: `/billing?search=${encodeURIComponent(item.search || item.title)}`,
+      medicine: `/pharmacy?tab=inventory&search=${encodeURIComponent(item.search || item.title)}`,
+      lab: `/laboratory?search=${encodeURIComponent(item.search || item.title)}`,
+    };
+    onClose();
+    navigate(routes[item.type] || '/');
+  }
+
+  function onInputKeyDown(event) {
+    if (event.key === 'ArrowDown') { event.preventDefault(); setActive((i) => Math.min(i + 1, Math.max(0, flat.length - 1))); }
+    if (event.key === 'ArrowUp') { event.preventDefault(); setActive((i) => Math.max(i - 1, 0)); }
+    if (event.key === 'Enter' && flat[active]) { event.preventDefault(); navigateTo(flat[active]); }
+  }
+
+  if (!open) return null;
+  return (
+    <div className="fixed inset-0 z-[90] flex items-start justify-center px-4 pt-[10vh] sm:pt-[14vh]">
+      <button type="button" aria-label="Close search" onClick={onClose} className="absolute inset-0 bg-[#061916]/50 backdrop-blur-[3px]" />
+      <div className="relative w-full max-w-2xl overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-soft">
+        <div className="flex items-center gap-3 border-b border-slate-100 px-4 sm:px-5">
+          <Search className="h-4 w-4 shrink-0 text-slate-400" />
+          <input
+            ref={inputRef}
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            onKeyDown={onInputKeyDown}
+            placeholder="Search patients, doctors, appointments, invoices, medicines, lab requests…"
+            className="h-14 w-full bg-transparent text-sm font-medium text-slate-800 outline-none placeholder:text-slate-400"
+          />
+          <span className="hidden shrink-0 rounded-md border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[10px] font-bold text-slate-400 sm:inline">ESC</span>
+        </div>
+        <div className="max-h-[min(60vh,480px)] overflow-y-auto p-2">
+          {query.trim().length < 2 ? (
+            <p className="px-3 py-8 text-center text-sm text-slate-400">Type at least 2 characters to search across the workspace.</p>
+          ) : loading ? (
+            <p className="px-3 py-8 text-center text-sm text-slate-400">Searching…</p>
+          ) : flat.length === 0 ? (
+            <p className="px-3 py-8 text-center text-sm text-slate-400">No records found for “{query.trim()}”.</p>
+          ) : results.groups.map((group) => (
+            <div key={group.key} className="mb-2">
+              <p className="px-3 pb-1 pt-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-400">{group.label}</p>
+              {group.items.map((item) => {
+                const index = flat.findIndex((entry) => entry.type === item.type && entry.id === item.id);
+                const Icon = SEARCH_ICONS[item.type] || Search;
+                return (
+                  <button
+                    key={`${item.type}-${item.id}`}
+                    type="button"
+                    onMouseEnter={() => setActive(index)}
+                    onClick={() => navigateTo(item)}
+                    className={cx('flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition', index === active ? 'bg-brand-50' : 'hover:bg-slate-50')}
+                  >
+                    <span className={cx('grid h-9 w-9 shrink-0 place-items-center rounded-xl', index === active ? 'bg-brand-100 text-brand-700' : 'bg-slate-100 text-slate-500')}>
+                      <Icon className="h-4 w-4" />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-bold text-slate-800">{item.title}</p>
+                      <p className="truncate text-[11px] text-slate-500">{item.subtitle}</p>
+                    </div>
+                    {item.meta ? <Badge tone="slate" className="shrink-0">{item.meta}</Badge> : null}
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-slate-300" />
+                  </button>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+        <div className="flex items-center justify-between border-t border-slate-100 px-4 py-2.5 text-[10px] font-semibold text-slate-400">
+          <span>Search respects your role permissions</span>
+          <span className="hidden sm:inline">↑↓ navigate · Enter open · Esc close</span>
+        </div>
+      </div>
     </div>
   );
 }

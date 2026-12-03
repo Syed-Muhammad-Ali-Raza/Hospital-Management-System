@@ -84,7 +84,7 @@ export default function Dashboard() {
               {greeting}, {user?.first_name}.
             </h1>
             <p className="mt-2 max-w-xl text-sm leading-6 text-white/55">
-              Here is the pulse of MediCore today — {formatNumber(stats.today_appointments)} appointments, {formatNumber(stats.active_admissions)} inpatients and {formatNumber(stats.pending_lab_reports)} diagnostics in progress.
+              Here is the pulse of Syed Medical Core today — {formatNumber(stats.today_appointments)} appointments, {formatNumber(stats.active_admissions)} inpatients and {formatNumber(stats.pending_lab_reports)} diagnostics in progress.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">

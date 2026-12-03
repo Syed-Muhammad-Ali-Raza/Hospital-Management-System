@@ -122,18 +122,18 @@ export async function seedDatabase() {
 
     const passwordHash = await bcrypt.hash(env.seedPassword, 10);
     const userSpecs = [
-      ['Amina', 'Yousaf', 'admin@medicore.local', 'admin', 'GEN', null, '+1-555-0201', 'female'],
-      ['Sarah', 'Ahmed', 'doctor@medicore.local', 'doctor', 'CARD', 'Interventional Cardiology', '+1-555-0202', 'female'],
-      ['David', 'Chen', 'dr.chen@medicore.local', 'doctor', 'GEN', 'Internal Medicine', '+1-555-0203', 'male'],
-      ['Ayesha', 'Khan', 'dr.khan@medicore.local', 'doctor', 'PED', 'Pediatric Medicine', '+1-555-0204', 'female'],
-      ['Michael', 'Ross', 'dr.ross@medicore.local', 'doctor', 'ORTH', 'Orthopedic Surgery', '+1-555-0205', 'male'],
-      ['Emily', 'Davis', 'nurse@medicore.local', 'nurse', 'GEN', null, '+1-555-0206', 'female'],
-      ['Olivia', 'Brown', 'reception@medicore.local', 'receptionist', 'GEN', null, '+1-555-0207', 'female'],
-      ['Mark', 'Johnson', 'pharmacy@medicore.local', 'pharmacist', 'GEN', null, '+1-555-0208', 'male'],
-      ['Priya', 'Patel', 'lab@medicore.local', 'lab_technician', 'RAD', null, '+1-555-0209', 'female'],
-      ['James', 'Wilson', 'accounts@medicore.local', 'accountant', 'GEN', null, '+1-555-0210', 'male'],
-      ['Robert', 'Taylor', 'nurse.taylor@medicore.local', 'nurse', 'EMR', null, '+1-555-0211', 'male'],
-      ['Lina', 'Martinez', 'reception2@medicore.local', 'receptionist', 'PED', null, '+1-555-0212', 'female'],
+      ['Amina', 'Yousaf', 'admin@smc.local', 'admin', 'GEN', null, '+1-555-0201', 'female'],
+      ['Sarah', 'Ahmed', 'doctor@smc.local', 'doctor', 'CARD', 'Interventional Cardiology', '+1-555-0202', 'female'],
+      ['David', 'Chen', 'dr.chen@smc.local', 'doctor', 'GEN', 'Internal Medicine', '+1-555-0203', 'male'],
+      ['Ayesha', 'Khan', 'dr.khan@smc.local', 'doctor', 'PED', 'Pediatric Medicine', '+1-555-0204', 'female'],
+      ['Michael', 'Ross', 'dr.ross@smc.local', 'doctor', 'ORTH', 'Orthopedic Surgery', '+1-555-0205', 'male'],
+      ['Emily', 'Davis', 'nurse@smc.local', 'nurse', 'GEN', null, '+1-555-0206', 'female'],
+      ['Olivia', 'Brown', 'reception@smc.local', 'receptionist', 'GEN', null, '+1-555-0207', 'female'],
+      ['Mark', 'Johnson', 'pharmacy@smc.local', 'pharmacist', 'GEN', null, '+1-555-0208', 'male'],
+      ['Priya', 'Patel', 'lab@smc.local', 'lab_technician', 'RAD', null, '+1-555-0209', 'female'],
+      ['James', 'Wilson', 'accounts@smc.local', 'accountant', 'GEN', null, '+1-555-0210', 'male'],
+      ['Robert', 'Taylor', 'nurse.taylor@smc.local', 'nurse', 'EMR', null, '+1-555-0211', 'male'],
+      ['Lina', 'Martinez', 'reception2@smc.local', 'receptionist', 'PED', null, '+1-555-0212', 'female'],
     ];
 
     const users = {};
@@ -146,9 +146,9 @@ export async function seedDatabase() {
         is_active: true,
       });
     }
-    await client.query('UPDATE departments SET head_doctor_id = $1 WHERE code = $2', [users['doctor@medicore.local'].id, 'CARD']);
-    await client.query('UPDATE departments SET head_doctor_id = $1 WHERE code = $2', [users['dr.chen@medicore.local'].id, 'GEN']);
-    await client.query('UPDATE departments SET head_doctor_id = $1 WHERE code = $2', [users['dr.khan@medicore.local'].id, 'PED']);
+    await client.query('UPDATE departments SET head_doctor_id = $1 WHERE code = $2', [users['doctor@smc.local'].id, 'CARD']);
+    await client.query('UPDATE departments SET head_doctor_id = $1 WHERE code = $2', [users['dr.chen@smc.local'].id, 'GEN']);
+    await client.query('UPDATE departments SET head_doctor_id = $1 WHERE code = $2', [users['dr.khan@smc.local'].id, 'PED']);
 
     for (const role of Object.keys(PERMISSIONS)) {
       for (const module of MODULES) {
@@ -185,15 +185,15 @@ export async function seedDatabase() {
         state: 'Illinois', postal_code: '62704', marital_status: 'married',
         occupation: 'Professional', emergency_name: 'Family Contact', emergency_relation: 'Spouse',
         emergency_phone: phone.replace(/\d{4}$/, '9999'), allergies, medical_history,
-        created_by: users['reception@medicore.local'].id,
+        created_by: users['reception@smc.local'].id,
       });
       patients.push(patient);
     }
 
     console.log('Seeding schedules and appointments...');
     const doctors = [
-      users['doctor@medicore.local'], users['dr.chen@medicore.local'],
-      users['dr.khan@medicore.local'], users['dr.ross@medicore.local'],
+      users['doctor@smc.local'], users['dr.chen@smc.local'],
+      users['dr.khan@smc.local'], users['dr.ross@smc.local'],
     ];
     for (const doctor of doctors) {
       for (const day of [1, 2, 3, 4, 5]) {
@@ -223,7 +223,7 @@ export async function seedDatabase() {
         appointment_date: isoDate(date), start_time: `${String(hour).padStart(2, '0')}:00`,
         end_time: `${String(hour).padStart(2, '0')}:30`, type: index % 3 === 0 ? 'follow_up' : 'consultation',
         reason: ['Chest pain evaluation', 'Routine diabetes check', 'Child fever', 'Knee pain follow-up', 'Annual physical'][index % 5],
-        status, created_by: users['reception@medicore.local'].id,
+        status, created_by: users['reception@smc.local'].id,
         cancel_reason: status === 'cancelled' ? 'Patient requested cancellation' : null,
       });
     }
@@ -276,7 +276,7 @@ export async function seedDatabase() {
         bed_id: bed.id, ward_id: room.ward_id, admitted_at: at(addDays(-2 - index, TODAY), '10:30'),
         reason: ['Observation for chest pain', 'Pneumonia treatment', 'Post-operative recovery'][index],
         diagnosis: ['Unstable angina', 'Community-acquired pneumonia', 'Knee replacement'][index],
-        status: 'admitted', created_by: users['nurse@medicore.local'].id,
+        status: 'admitted', created_by: users['nurse@smc.local'].id,
         notes: 'Monitor vitals every four hours.',
       });
       activeAdmissions.push(admission);
@@ -289,7 +289,7 @@ export async function seedDatabase() {
       admitted_at: at(addDays(-12, TODAY), '08:15'), discharged_at: at(addDays(-8, TODAY), '11:00'),
       reason: 'Chest pain observation', diagnosis: 'Stable angina',
       status: 'discharged', discharge_summary: 'Patient stabilized on medical therapy. Follow up in cardiology clinic in two weeks.',
-      created_by: users['doctor@medicore.local'].id,
+      created_by: users['doctor@smc.local'].id,
     });
     await client.query("UPDATE beds SET status = 'maintenance' WHERE id = $1", [beds[12].id]);
 
@@ -302,7 +302,7 @@ export async function seedDatabase() {
         diagnosis: ['Angina pectoris', 'Type 2 diabetes mellitus', 'Upper respiratory infection', 'Osteoarthritis', 'Healthy adult', 'Tension headache'][index],
         notes: 'Patient advised lifestyle modification and follow-up.',
         vitals: JSON.stringify({ temperature: '98.6 F', bp: '128/84', pulse: '78', weight: '72 kg', height: '170 cm' }),
-        fee: money(80 + index * 10), status: 'completed', created_by: users['doctor@medicore.local'].id,
+        fee: money(80 + index * 10), status: 'completed', created_by: users['doctor@smc.local'].id,
       }));
     }
 
@@ -333,7 +333,7 @@ export async function seedDatabase() {
     const medicines = [];
     for (const [name, generic_name, category, supplierName, unit, purchase_price, selling_price, stock_quantity, reorder_level, expiryInDays] of medicineSpecs) {
       medicines.push(await insert(client, 'medicines', {
-        name, generic_name, category, manufacturer: 'MediCore Pharma', batch_no: `B${Math.floor(10000 + Math.random() * 89999)}`,
+        name, generic_name, category, manufacturer: 'Syed Pharma', batch_no: `B${Math.floor(10000 + Math.random() * 89999)}`,
         barcode: `890${Math.floor(100000000 + Math.random() * 899999999)}`, unit,
         purchase_price, selling_price, stock_quantity, reorder_level,
         expiry_date: isoDate(addDays(expiryInDays)), supplier_id: suppliers.find((s) => s.name === supplierName).id,
@@ -355,7 +355,7 @@ export async function seedDatabase() {
     });
     const prescription2 = await insert(client, 'prescriptions', {
       patient_id: patients[4].id, doctor_id: doctors[1].id, visit_id: visits[4].id,
-      status: 'dispensed', dispensed_by: users['pharmacy@medicore.local'].id,
+      status: 'dispensed', dispensed_by: users['pharmacy@smc.local'].id,
       dispensed_at: at(addDays(-3), '15:45'), created_by: doctors[1].id,
     });
     await insert(client, 'prescription_items', {
@@ -369,7 +369,7 @@ export async function seedDatabase() {
       const purchase = await insert(client, 'purchases', {
         supplier_id: suppliers[index].id, purchase_date: isoDate(addDays(-20 - index * 5)),
         total_amount: 0, status: 'received', notes: 'Monthly stock replenishment',
-        created_by: users['pharmacy@medicore.local'].id,
+        created_by: users['pharmacy@smc.local'].id,
       });
       let total = 0;
       for (let itemIndex = 0; itemIndex < 2; itemIndex += 1) {
@@ -385,7 +385,7 @@ export async function seedDatabase() {
         await insert(client, 'medicine_stock_movements', {
           medicine_id: medicine.id, movement_type: 'in', quantity,
           reason: 'Purchase received', reference_type: 'purchase', reference_id: purchase.id,
-          performed_by: users['pharmacy@medicore.local'].id,
+          performed_by: users['pharmacy@smc.local'].id,
         });
       }
       await client.query('UPDATE purchases SET total_amount = $1 WHERE id = $2', [money(total), purchase.id]);
@@ -467,7 +467,7 @@ export async function seedDatabase() {
         discount: spec.discount, tax: spec.tax, insurance_coverage: spec.insurance,
         total, paid_amount: spec.payment, balance, status,
         notes: status === 'unpaid' ? 'Payment pending at reception.' : null,
-        created_by: users['accounts@medicore.local'].id,
+        created_by: users['accounts@smc.local'].id,
       });
       for (const [item_type, description, quantity, unit_price] of spec.items) {
         await insert(client, 'invoice_items', {
@@ -480,7 +480,7 @@ export async function seedDatabase() {
         await insert(client, 'payments', {
           invoice_id: invoice.id, amount: spec.payment, method: spec.method,
           reference: spec.method === 'online' ? `TXN-${Math.floor(100000 + Math.random() * 899999)}` : null,
-          paid_at: at(paymentDate, '13:20'), received_by: users['accounts@medicore.local'].id,
+          paid_at: at(paymentDate, '13:20'), received_by: users['accounts@smc.local'].id,
           notes: 'Payment recorded at billing counter.',
         });
       }
@@ -519,16 +519,16 @@ export async function seedDatabase() {
         item_id: item.id, transaction_type: index % 3 === 0 ? 'in' : 'out',
         quantity: index % 3 === 0 ? 20 : 5,
         reason: index % 3 === 0 ? 'Stock received from vendor' : 'Issued to ward',
-        performed_by: users['nurse@medicore.local'].id,
+        performed_by: users['nurse@smc.local'].id,
       });
     }
 
     console.log('Seeding shifts, attendance and audit logs...');
     const shiftTypes = [['morning', '08:00', '16:00'], ['evening', '16:00', '00:00'], ['night', '00:00', '08:00']];
     const shiftUsers = [
-      users['nurse@medicore.local'], users['nurse.taylor@medicore.local'],
-      users['doctor@medicore.local'], users['dr.chen@medicore.local'],
-      users['reception@medicore.local'], users['pharmacy@medicore.local'],
+      users['nurse@smc.local'], users['nurse.taylor@smc.local'],
+      users['doctor@smc.local'], users['dr.chen@smc.local'],
+      users['reception@smc.local'], users['pharmacy@smc.local'],
     ];
     for (let dayOffset = -3; dayOffset <= 6; dayOffset += 1) {
       for (let index = 0; index < shiftUsers.length; index += 1) {
@@ -536,7 +536,7 @@ export async function seedDatabase() {
         await insert(client, 'shifts', {
           user_id: shiftUsers[index].id, shift_date: isoDate(addDays(dayOffset)),
           shift_type, start_time, end_time, status: dayOffset < 0 ? 'completed' : 'scheduled',
-          created_by: users['admin@medicore.local'].id,
+          created_by: users['admin@smc.local'].id,
         });
       }
     }
@@ -547,7 +547,7 @@ export async function seedDatabase() {
           user_id: shiftUsers[index].id, attendance_date: isoDate(addDays(dayOffset)),
           check_in: status === 'present' ? '08:02' : null,
           check_out: status === 'present' ? '16:10' : null,
-          status, recorded_by: users['admin@medicore.local'].id,
+          status, recorded_by: users['admin@smc.local'].id,
         });
       }
     }
@@ -559,7 +559,7 @@ export async function seedDatabase() {
       ['payment', 'billing', 'Recorded card payment'],
     ]) {
       await insert(client, 'audit_logs', {
-        user_id: users['admin@medicore.local'].id, action, module,
+        user_id: users['admin@smc.local'].id, action, module,
         entity_id: String(Math.floor(1 + Math.random() * 10)),
         details: JSON.stringify({ message: details }), ip_address: '127.0.0.1',
         user_agent: 'Seed script',
@@ -567,12 +567,12 @@ export async function seedDatabase() {
     }
 
     await insert(client, 'hospital_settings', {
-      id: 1, name: 'MediCore General Hospital', legal_name: 'MediCore Health Systems LLC',
+      id: 1, name: 'Syed Medical Core Hospital', legal_name: 'Syed Medical Core Health Systems',
       address: '100 Health Avenue', city: 'Springfield', country: 'United States',
-      phone: '+1-555-0100', email: 'info@medicore.local', website: 'https://medicore.local',
+      phone: '+1-555-0100', email: 'info@smc.local', website: 'https://smc.local',
       registration_no: 'REG-HOSP-2024-118', tax_number: 'TAX-88-920144', currency: 'USD',
       timezone: 'Asia/Karachi', opening_time: '08:00', closing_time: '20:00',
-      invoice_footer: 'Thank you for choosing MediCore. Please retain this invoice for your records.',
+      invoice_footer: 'Thank you for choosing SYED MEDICAL CORE. Please retain this invoice for your records.',
     });
 
     await client.query('COMMIT');

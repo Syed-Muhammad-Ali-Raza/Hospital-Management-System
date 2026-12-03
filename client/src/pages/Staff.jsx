@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   CalendarClock, CalendarDays, CheckCircle2, ClipboardList, Clock3, Pencil, Plus,
   RefreshCw, Stethoscope, Trash2, UserCog, UserPlus, Users, XCircle,
@@ -62,6 +63,16 @@ export default function Staff() {
   }, [search]);
 
   useEffect(() => { setPage(1); }, [debounced, role, userStatus]);
+
+  useEffect(() => {
+    const q = searchParams.get('search');
+    const tabQ = searchParams.get('tab');
+    if (tabQ) setTab(tabQ);
+    if (q) { setSearch(q); setDebounced(q); }
+    if (q || tabQ) {
+      const next = new URLSearchParams(searchParams); next.delete('search'); next.delete('tab'); setSearchParams(next, { replace: true });
+    }
+  }, [searchParams, setSearchParams]);
 
   useEffect(() => {
     Promise.all([

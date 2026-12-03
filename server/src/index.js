@@ -13,7 +13,7 @@ async function start() {
   }
 
   const server = app.listen(env.port, () => {
-    console.log(`MediCore HMS API running at http://localhost:${env.port}`);
+    console.log(`Syed Medical Core API running at http://localhost:${env.port}`);
   });
 
   const shutdown = async (signal) => {

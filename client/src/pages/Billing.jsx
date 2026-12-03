@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   Banknote, Check, CreditCard, Download, FileText, Plus, Receipt, Search, Trash2,
   TrendingUp, Wallet, XCircle,
@@ -63,6 +64,14 @@ export default function Billing() {
   }, [paymentSearch]);
 
   useEffect(() => { setPage(1); }, [debounced, status, from, to]);
+
+  useEffect(() => {
+    const q = searchParams.get('search');
+    if (q) {
+      setSearch(q); setDebounced(q);
+      const next = new URLSearchParams(searchParams); next.delete('search'); setSearchParams(next, { replace: true });
+    }
+  }, [searchParams, setSearchParams]);
 
   useEffect(() => {
     api.get('/patients', { params: { limit: 500, status: 'active' } })

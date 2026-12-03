@@ -250,7 +250,7 @@ export default function Settings() {
     setBackupLoading(true);
     try {
       const response = await api.get('/settings/backup', { responseType: 'blob' });
-      downloadBlob(response, 'medicore-backup.json');
+      downloadBlob(response, 'smc-backup.json');
       toast.success('Database backup downloaded');
     } catch (error) {
       toast.error(apiError(error, 'Unable to download backup'));

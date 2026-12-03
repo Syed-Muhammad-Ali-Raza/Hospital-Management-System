@@ -20,7 +20,7 @@ export const env = {
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '8h',
   uploadDir: process.env.UPLOAD_DIR || 'uploads',
   maxUploadMb: Number(process.env.MAX_UPLOAD_MB || 5),
-  seedAdminEmail: process.env.SEED_ADMIN_EMAIL || 'admin@medicore.local',
+  seedAdminEmail: process.env.SEED_ADMIN_EMAIL || 'admin@smc.local',
   seedPassword: process.env.SEED_PASSWORD || 'Password@123',
   isProduction: process.env.NODE_ENV === 'production',
 };

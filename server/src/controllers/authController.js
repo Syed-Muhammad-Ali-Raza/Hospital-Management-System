@@ -50,6 +50,43 @@ export async function me(req, res) {
   res.json({ success: true, data: { user: req.user, permissions: req.user.permissions } });
 }
 
+export async function updateProfile(req, res) {
+  const { first_name, last_name, phone, gender, date_of_birth, address } = req.body;
+  const { rows } = await query(
+    `UPDATE users
+        SET first_name = $1,
+            last_name = $2,
+            phone = $3,
+            gender = $4,
+            date_of_birth = $5,
+            address = $6,
+            updated_at = NOW()
+      WHERE id = $7 AND is_active = TRUE
+      RETURNING id, employee_id, first_name, last_name, email, role, phone, gender,
+                date_of_birth, address, department_id, specialization, license_number,
+                joined_at, avatar_url, is_active, last_login, created_at, updated_at`,
+    [first_name, last_name, phone || null, gender || null, date_of_birth || null, address || null, req.user.id],
+  );
+  if (!rows[0]) throw ApiError.notFound('Account not found');
+
+  await auditFromRequest(req, 'update', 'auth', req.user.id, { message: 'Profile details updated' });
+
+  res.json({ success: true, data: rows[0], message: 'Profile updated' });
+}
+
+export async function getActivity(req, res) {
+  const limit = Math.min(50, Math.max(1, Number.parseInt(req.query.limit, 10) || 10));
+  const { rows } = await query(
+    `SELECT id, action, module, entity_id, details, ip_address, created_at
+       FROM audit_logs
+      WHERE user_id = $1
+      ORDER BY created_at DESC
+      LIMIT $2`,
+    [req.user.id, limit],
+  );
+  res.json({ success: true, data: rows });
+}
+
 export async function changePassword(req, res) {
   const { currentPassword, newPassword } = req.body;
   const { rows } = await query('SELECT password_hash FROM users WHERE id = $1', [req.user.id]);

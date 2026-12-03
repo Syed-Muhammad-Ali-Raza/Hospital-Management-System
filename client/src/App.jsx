@@ -16,6 +16,7 @@ import Billing from './pages/Billing';
 import Inventory from './pages/Inventory';
 import Reports from './pages/Reports';
 import Settings from './pages/Settings';
+import Profile from './pages/Profile';
 import NotFound from './pages/NotFound';
 
 function Protected({ children }) {
@@ -76,6 +77,7 @@ export default function App() {
         <Route path="inventory" element={<Guard module="inventory"><Inventory /></Guard>} />
         <Route path="reports" element={<Guard module="reports"><Reports /></Guard>} />
         <Route path="settings" element={<Guard module="settings"><Settings /></Guard>} />
+        <Route path="profile" element={<Profile />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

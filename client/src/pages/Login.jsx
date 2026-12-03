@@ -7,16 +7,16 @@ import { apiError } from '../lib/api';
 import { Button, Input } from '../components/ui';
 
 const demoAccounts = [
-  { label: 'Administrator', email: 'admin@medicore.local', role: 'Full access' },
-  { label: 'Doctor', email: 'doctor@medicore.local', role: 'Clinical care' },
-  { label: 'Receptionist', email: 'reception@medicore.local', role: 'Front desk' },
-  { label: 'Pharmacist', email: 'pharmacy@medicore.local', role: 'Dispensing' },
-  { label: 'Lab technician', email: 'lab@medicore.local', role: 'Diagnostics' },
-  { label: 'Accountant', email: 'accounts@medicore.local', role: 'Billing' },
+  { label: 'Administrator', email: 'admin@smc.local', role: 'Full access' },
+  { label: 'Doctor', email: 'doctor@smc.local', role: 'Clinical care' },
+  { label: 'Receptionist', email: 'reception@smc.local', role: 'Front desk' },
+  { label: 'Pharmacist', email: 'pharmacy@smc.local', role: 'Dispensing' },
+  { label: 'Lab technician', email: 'lab@smc.local', role: 'Diagnostics' },
+  { label: 'Accountant', email: 'accounts@smc.local', role: 'Billing' },
 ];
 
 export default function Login() {
-  const [email, setEmail] = useState('admin@medicore.local');
+  const [email, setEmail] = useState('admin@smc.local');
   const [password, setPassword] = useState('Password@123');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -47,7 +47,7 @@ export default function Login() {
             <HeartPulse className="h-6 w-6" strokeWidth={2.4} />
           </span>
           <div>
-            <p className="text-lg font-extrabold tracking-[-0.02em]">MediCore</p>
+            <p className="text-lg font-extrabold tracking-[-0.02em]">SYED MEDICAL CORE</p>
             <p className="text-[9px] font-bold uppercase tracking-[0.24em] text-brand-100/60">Hospital Management System</p>
           </div>
         </div>
@@ -65,7 +65,7 @@ export default function Login() {
             <span className="text-lime-300">in one place.</span>
           </h1>
           <p className="mt-6 max-w-md text-[15px] leading-7 text-white/55">
-            MediCore brings registration, consultations, admissions, pharmacy, diagnostics and revenue into one calm, clinical workspace built for real care teams.
+            SYED MEDICAL CORE brings registration, consultations, admissions, pharmacy, diagnostics and revenue into one calm, clinical workspace built for real care teams.
           </p>
 
           <div className="mt-10 grid max-w-lg grid-cols-3 gap-3">
@@ -84,7 +84,7 @@ export default function Login() {
 
         <div className="relative flex items-center justify-between border-t border-white/10 pt-5 text-[10px] font-semibold text-white/35">
           <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5 text-lime-300/70" /> JWT secured · Role based access</span>
-          <span>MediCore HMS v1.0</span>
+          <span>Syed Medical Core v1.0</span>
         </div>
       </section>
 
@@ -95,7 +95,7 @@ export default function Login() {
               <HeartPulse className="h-6 w-6" />
             </span>
             <div>
-              <p className="text-lg font-extrabold text-slate-900">MediCore</p>
+              <p className="text-lg font-extrabold text-slate-900">SYED MEDICAL CORE</p>
               <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-slate-400">Hospital Management System</p>
             </div>
           </div>
@@ -135,7 +135,7 @@ export default function Login() {
               </div>
             </div>
             <Button type="submit" variant="dark" size="lg" loading={loading} className="mt-2 w-full">
-              Sign in to MediCore <ArrowRight className="h-4 w-4" />
+              Sign in to SYED MEDICAL CORE <ArrowRight className="h-4 w-4" />
             </Button>
           </form>
 
@@ -165,8 +165,8 @@ export default function Login() {
           </div>
 
           <p className="mt-8 text-center text-[11px] leading-5 text-slate-400">
-            Demo environment · all accounts use <span className="font-bold text-slate-600">Password@123</span>
-            <br />MediCore HMS © {new Date().getFullYear()}
+            Demo environment · all demo accounts use <span className="font-bold text-slate-600">Password@123</span>
+            <br />Syed Medical Core © {new Date().getFullYear()}
           </p>
         </div>
       </section>

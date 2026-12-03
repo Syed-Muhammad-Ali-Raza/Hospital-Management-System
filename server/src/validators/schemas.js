@@ -22,6 +22,15 @@ export const changePasswordSchema = z.object({
   newPassword: z.string().min(8, 'Password must be at least 8 characters').max(100),
 });
 
+export const profileUpdateSchema = z.object({
+  first_name: text(80),
+  last_name: text(80),
+  phone,
+  gender: z.enum(['male', 'female', 'other']).optional().nullable(),
+  date_of_birth: optionalDate,
+  address: optionalText(500),
+});
+
 export const patientCreateSchema = z.object({
   first_name: text(80),
   last_name: text(80),

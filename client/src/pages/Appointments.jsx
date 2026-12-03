@@ -62,10 +62,14 @@ export default function Appointments() {
   }, []);
 
   useEffect(() => {
-    if (searchParams.get('new') === '1') {
-      openCreate();
-      searchParams.delete('new');
-      setSearchParams(searchParams, { replace: true });
+    const q = searchParams.get('search');
+    const shouldNew = searchParams.get('new') === '1';
+    if (q) { setSearch(q); setDebounced(q); }
+    if (shouldNew) openCreate();
+    if (q || shouldNew) {
+      const next = new URLSearchParams(searchParams);
+      next.delete('new'); next.delete('search');
+      setSearchParams(next, { replace: true });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams]);
