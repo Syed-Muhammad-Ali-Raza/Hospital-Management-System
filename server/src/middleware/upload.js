@@ -8,7 +8,9 @@ import { ApiError } from '../utils/ApiError.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const uploadsRoot = path.resolve(__dirname, '../../', env.uploadDir);
-fs.mkdirSync(uploadsRoot, { recursive: true });
+if (!env.isVercel) {
+  fs.mkdirSync(uploadsRoot, { recursive: true });
+}
 
 const allowedMimeTypes = new Set([
   'application/pdf',

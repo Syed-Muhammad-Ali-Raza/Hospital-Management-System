@@ -124,7 +124,7 @@ export default function Inventory() {
         quantity: Number(movementForm.quantity),
         reason: movementForm.reason,
       });
-      toast.success(`Stock updated · new balance ${response.data.data.new_quantity} ${movementModal.unit}`);
+      toast.success(`Stock updated - new balance ${response.data.data.new_quantity} ${movementModal.unit}`);
       setMovementModal(null);
       setMovementForm({ transaction_type: 'in', quantity: '', reason: '' });
       loadItems();
@@ -196,7 +196,7 @@ export default function Inventory() {
         <StatCard label="Tracked items" value={stats.total} icon={Boxes} tone="teal" footer={<span className="text-slate-400">in the current view</span>} />
         <StatCard label="Low stock" value={stats.low} icon={AlertTriangle} tone="amber" footer={<span className="text-slate-400">at or below reorder level</span>} />
         <StatCard label="Out of stock" value={stats.out} icon={Package} tone="rose" footer={<span className="text-slate-400">needs replenishment</span>} />
-        <StatCard label="Stock value" value={formatCurrency(stats.value)} icon={Warehouse} tone="lime" footer={<span className="text-slate-400">at current unit cost</span>} />
+        <StatCard label="Stock value" value={formatCurrency(stats.value)} icon={Warehouse} tone="teal" footer={<span className="text-slate-400">at current unit cost</span>} />
       </div>
 
       <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
@@ -239,7 +239,7 @@ export default function Inventory() {
                   <span className={`grid h-9 w-9 place-items-center rounded-xl ${row.stock_status === 'ok' ? 'bg-brand-50 text-brand-700' : row.stock_status === 'low' ? 'bg-amber-50 text-amber-600' : 'bg-rose-50 text-rose-600'}`}><Package className="h-4 w-4" /></span>
                   <div>
                     <p className="font-bold text-slate-800">{row.name}</p>
-                    <p className="mono text-[10px] text-slate-400">{row.sku || 'no SKU'} · {row.category || 'Uncategorised'}</p>
+                    <p className="mono text-[10px] text-slate-400">{row.sku || 'no SKU'} - {row.category || 'Uncategorised'}</p>
                   </div>
                 </div>
               ),
@@ -247,8 +247,8 @@ export default function Inventory() {
             { key: 'quantity', label: 'On hand', render: (row) => <div><p className={`text-sm font-extrabold ${row.stock_status === 'ok' ? 'text-slate-800' : 'text-rose-600'}`}>{row.quantity} <span className="text-[10px] font-semibold text-slate-400">{row.unit}</span></p><p className="text-[10px] text-slate-400">reorder at {row.reorder_level}</p></div> },
             { key: 'stock_status', label: 'Health', render: (row) => <Badge status={row.stock_status}>{row.stock_status === 'ok' ? 'Healthy' : 'Needs attention'}</Badge> },
             { key: 'unit_cost', label: 'Unit cost', align: 'right', render: (row) => <span className="font-semibold">{formatCurrency(row.unit_cost)}</span> },
-            { key: 'location', label: 'Location', render: (row) => <span className="text-xs text-slate-500">{row.location || '—'}</span> },
-            { key: 'vendor_name', label: 'Vendor', render: (row) => <span className="text-xs text-slate-500">{row.vendor_name || '—'}</span> },
+            { key: 'location', label: 'Location', render: (row) => <span className="text-xs text-slate-500">{row.location || ' - '}</span> },
+            { key: 'vendor_name', label: 'Vendor', render: (row) => <span className="text-xs text-slate-500">{row.vendor_name || ' - '}</span> },
             {
               key: 'actions', label: '', align: 'right', render: (row) => can('inventory', 'edit') ? (
                 <div className="flex justify-end gap-1">
@@ -271,8 +271,8 @@ export default function Inventory() {
             { key: 'item_name', label: 'Item', render: (row) => <div><p className="font-bold text-slate-800">{row.item_name}</p><p className="text-[10px] text-slate-400">{row.unit}</p></div> },
             { key: 'transaction_type', label: 'Type', render: (row) => <Badge tone={row.transaction_type === 'in' ? 'green' : row.transaction_type === 'out' ? 'rose' : 'violet'}>{titleCase(row.transaction_type)}</Badge> },
             { key: 'quantity', label: 'Quantity', align: 'right', render: (row) => <span className={`font-extrabold ${row.transaction_type === 'out' ? 'text-rose-600' : row.transaction_type === 'in' ? 'text-emerald-600' : 'text-slate-700'}`}>{row.transaction_type === 'out' ? '−' : row.transaction_type === 'in' ? '+' : ''}{row.quantity}</span> },
-            { key: 'reason', label: 'Reason', render: (row) => <span className="block max-w-[260px] truncate text-xs text-slate-500">{row.reason || '—'}</span> },
-            { key: 'performed_by_name', label: 'Recorded by', render: (row) => <span className="text-xs text-slate-500">{row.performed_by_name || '—'}</span> },
+            { key: 'reason', label: 'Reason', render: (row) => <span className="block max-w-[260px] truncate text-xs text-slate-500">{row.reason || ' - '}</span> },
+            { key: 'performed_by_name', label: 'Recorded by', render: (row) => <span className="text-xs text-slate-500">{row.performed_by_name || ' - '}</span> },
           ]}
           empty={{ title: 'No stock movements', description: 'Stock in, stock out and adjustments will be logged here.' }}
         />
@@ -283,8 +283,8 @@ export default function Inventory() {
           rows={vendors}
           columns={[
             { key: 'name', label: 'Vendor', render: (row) => <div className="flex items-center gap-2.5"><span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-50 text-brand-700"><Truck className="h-4 w-4" /></span><div><p className="font-bold text-slate-800">{row.name}</p><p className="text-[11px] text-slate-400">{row.contact_person || 'No contact person'}</p></div></div> },
-            { key: 'phone', label: 'Phone', render: (row) => <span className="text-xs font-semibold text-slate-600">{row.phone || '—'}</span> },
-            { key: 'email', label: 'Email', render: (row) => <span className="text-xs text-slate-500">{row.email || '—'}</span> },
+            { key: 'phone', label: 'Phone', render: (row) => <span className="text-xs font-semibold text-slate-600">{row.phone || ' - '}</span> },
+            { key: 'email', label: 'Email', render: (row) => <span className="text-xs text-slate-500">{row.email || ' - '}</span> },
             { key: 'item_count', label: 'Supplied items', render: (row) => <Badge tone="slate">{row.item_count} item(s)</Badge> },
             { key: 'status', label: 'Status', render: (row) => <Badge status={row.status} dot /> },
             {
@@ -332,14 +332,14 @@ export default function Inventory() {
         open={Boolean(movementModal)}
         onClose={() => setMovementModal(null)}
         title="Record stock movement"
-        description={movementModal ? `${movementModal.name} · ${movementModal.quantity} ${movementModal.unit} on hand` : ''}
+        description={movementModal ? `${movementModal.name} - ${movementModal.quantity} ${movementModal.unit} on hand` : ''}
         size="sm"
         footer={<div className="flex justify-end gap-2"><Button variant="outline" onClick={() => setMovementModal(null)}>Cancel</Button><Button variant="dark" loading={saving} onClick={saveMovement}>Record movement</Button></div>}
       >
         <form onSubmit={saveMovement} className="space-y-4">
           <div className="grid grid-cols-3 gap-2">
             {[['in', 'Stock in', ArrowDownToLine], ['out', 'Stock out', ArrowUpFromLine], ['adjustment', 'Set exact', PackageCheck]].map(([value, label, Icon]) => (
-              <button key={value} type="button" onClick={() => setMovementForm((current) => ({ ...current, transaction_type: value }))} className={`rounded-xl border px-2 py-3 text-center text-[11px] font-bold transition ${movementForm.transaction_type === value ? 'border-[#082f2a] bg-[#082f2a] text-white' : 'border-slate-200 bg-white text-slate-500 hover:border-brand-300'}`}>
+              <button key={value} type="button" onClick={() => setMovementForm((current) => ({ ...current, transaction_type: value }))} className={`rounded-xl border px-2 py-3 text-center text-[11px] font-bold transition ${movementForm.transaction_type === value ? 'border-[#0f1a2e] bg-[#0f1a2e] text-white' : 'border-slate-200 bg-white text-slate-500 hover:border-brand-300'}`}>
                 <Icon className="mx-auto mb-1 h-4 w-4" />{label}
               </button>
             ))}

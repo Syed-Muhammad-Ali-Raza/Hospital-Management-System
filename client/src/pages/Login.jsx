@@ -39,11 +39,11 @@ export default function Login() {
   }
 
   return (
-    <div className="grid min-h-screen bg-[#f4f6f0] lg:grid-cols-[1.08fr_0.92fr]">
+    <div className="grid min-h-screen bg-[#f6f8fc] lg:grid-cols-[1.08fr_0.92fr]">
       <section className="login-glow relative hidden overflow-hidden p-10 text-white lg:flex lg:flex-col xl:p-14">
         <div className="pointer-events-none absolute inset-0 grid-paper opacity-[0.18]" />
         <div className="relative flex items-center gap-3">
-          <span className="grid h-11 w-11 place-items-center rounded-2xl bg-lime-300 text-[#082f2a]">
+          <span className="grid h-11 w-11 place-items-center rounded-2xl bg-blue-500 text-white">
             <HeartPulse className="h-6 w-6" strokeWidth={2.4} />
           </span>
           <div>
@@ -53,7 +53,7 @@ export default function Login() {
         </div>
 
         <div className="relative my-auto max-w-xl py-16">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-lime-200">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-blue-100">
             <Activity className="h-3.5 w-3.5" />
             One connected care system
           </div>
@@ -62,7 +62,7 @@ export default function Login() {
             <br />
             every detail,
             <br />
-            <span className="text-lime-300">in one place.</span>
+            <span className="text-blue-300">in one place.</span>
           </h1>
           <p className="mt-6 max-w-md text-[15px] leading-7 text-white/55">
             SYED MEDICAL CORE brings registration, consultations, admissions, pharmacy, diagnostics and revenue into one calm, clinical workspace built for real care teams.
@@ -83,7 +83,7 @@ export default function Login() {
         </div>
 
         <div className="relative flex items-center justify-between border-t border-white/10 pt-5 text-[10px] font-semibold text-white/35">
-          <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5 text-lime-300/70" /> JWT secured · Role based access</span>
+          <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5 text-blue-200/70" /> JWT secured · Role based access</span>
           <span>Syed Medical Core v1.0</span>
         </div>
       </section>
@@ -91,7 +91,7 @@ export default function Login() {
       <section className="flex items-center justify-center px-5 py-10 sm:px-8">
         <div className="w-full max-w-[440px]">
           <div className="mb-8 flex items-center gap-3 lg:hidden">
-            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#082f2a] text-lime-300">
+            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#0f1a2e] text-blue-300">
               <HeartPulse className="h-6 w-6" />
             </span>
             <div>

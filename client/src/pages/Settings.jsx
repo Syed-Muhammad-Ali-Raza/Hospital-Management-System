@@ -373,13 +373,13 @@ export default function Settings() {
           </form>
 
           <div className="space-y-5">
-            <div className="relative overflow-hidden rounded-[24px] bg-[#082f2a] p-6 text-white">
+            <div className="relative overflow-hidden rounded-[24px] bg-[#0f1a2e] p-6 text-white">
               <div className="pointer-events-none absolute inset-0 grid-paper opacity-[0.13]" />
-              <div className="pointer-events-none absolute -right-12 -top-16 h-52 w-52 rounded-full bg-lime-300/10 blur-3xl" />
+              <div className="pointer-events-none absolute -right-12 -top-16 h-52 w-52 rounded-full bg-blue-500/10 blur-3xl" />
               <div className="relative">
-                <p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-lime-300/80">Live letterhead</p>
+                <p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-blue-200/80">Live letterhead</p>
                 <div className="mt-4 flex items-center gap-3">
-                  <span className="grid h-12 w-12 place-items-center overflow-hidden rounded-2xl bg-white/10 text-lime-200 ring-1 ring-white/15">
+                  <span className="grid h-12 w-12 place-items-center overflow-hidden rounded-2xl bg-white/10 text-blue-100 ring-1 ring-white/15">
                     {hospital.logo_url ? <img src={hospital.logo_url} alt="Hospital logo" className="h-full w-full object-cover" /> : <Building2 className="h-5 w-5" />}
                   </span>
                   <div className="min-w-0">
@@ -388,13 +388,13 @@ export default function Settings() {
                   </div>
                 </div>
                 <div className="mt-5 space-y-2 border-t border-white/10 pt-4 text-[11px] text-white/55">
-                  <p className="flex items-center gap-2"><MapPin className="h-3.5 w-3.5 text-lime-300/70" /> {[hospital.address, hospital.city, hospital.country].filter(Boolean).join(', ') || 'Address not set'}</p>
-                  <p className="flex items-center gap-2"><Phone className="h-3.5 w-3.5 text-lime-300/70" /> {hospital.phone || 'Phone not set'}</p>
-                  <p className="flex items-center gap-2"><Mail className="h-3.5 w-3.5 text-lime-300/70" /> {hospital.email || 'Email not set'}</p>
-                  <p className="flex items-center gap-2"><Clock3 className="h-3.5 w-3.5 text-lime-300/70" /> {hospital.opening_time || '—'} — {hospital.closing_time || '—'} · {hospital.timezone || 'Timezone not set'}</p>
+                  <p className="flex items-center gap-2"><MapPin className="h-3.5 w-3.5 text-blue-200/70" /> {[hospital.address, hospital.city, hospital.country].filter(Boolean).join(', ') || 'Address not set'}</p>
+                  <p className="flex items-center gap-2"><Phone className="h-3.5 w-3.5 text-blue-200/70" /> {hospital.phone || 'Phone not set'}</p>
+                  <p className="flex items-center gap-2"><Mail className="h-3.5 w-3.5 text-blue-200/70" /> {hospital.email || 'Email not set'}</p>
+                  <p className="flex items-center gap-2"><Clock3 className="h-3.5 w-3.5 text-blue-200/70" /> {hospital.opening_time || ' - '}  -  {hospital.closing_time || ' - '} - {hospital.timezone || 'Timezone not set'}</p>
                 </div>
                 <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4 text-[10px] font-bold uppercase tracking-wider text-white/35">
-                  <span>Reg {hospital.registration_no || '—'}</span>
+                  <span>Reg {hospital.registration_no || ' - '}</span>
                   <span>{hospital.currency || 'USD'} billing</span>
                 </div>
               </div>
@@ -423,23 +423,23 @@ export default function Settings() {
 
       {tab === 'access' ? (
         <div className="space-y-5">
-          <div className="relative overflow-hidden rounded-[24px] bg-[#082f2a] p-5 text-white sm:p-6">
+          <div className="relative overflow-hidden rounded-[24px] bg-[#0f1a2e] p-5 text-white sm:p-6">
             <div className="pointer-events-none absolute inset-0 grid-paper opacity-[0.13]" />
             <div className="relative flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
               <div>
-                <p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-lime-300/80">Role-based access control</p>
+                <p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-blue-200/80">Role-based access control</p>
                 <h2 className="mt-1.5 text-xl font-extrabold tracking-tight">Permissions matrix</h2>
                 <p className="mt-1.5 max-w-2xl text-xs leading-5 text-white/50">Choose a role, then grant view, create, edit or delete access per module. Granting any action automatically enables view. Administrators always retain full access.</p>
               </div>
               <div className="flex gap-2">
                 <Button variant="outline" icon={RefreshCw} className="border-white/15 bg-white/[0.06] text-white hover:bg-white/10" onClick={loadPermissions} loading={permissionsLoading}>Reset</Button>
-                {canEdit ? <Button variant="lime" icon={Save} loading={savingPermissions} onClick={savePermissions} disabled={!permissionsDirty}>{permissionsDirty ? 'Save permissions' : 'Saved'}</Button> : null}
+                {canEdit ? <Button variant="accent" icon={Save} loading={savingPermissions} onClick={savePermissions} disabled={!permissionsDirty}>{permissionsDirty ? 'Save permissions' : 'Saved'}</Button> : null}
               </div>
             </div>
             <div className="relative mt-4 grid grid-cols-2 gap-3 border-t border-white/10 pt-4 sm:grid-cols-4">
               {[
-                { label: 'Team members', value: adminOverview.users || '—' },
-                { label: 'Active accounts', value: adminOverview.active || '—' },
+                { label: 'Team members', value: adminOverview.users || ' - ' },
+                { label: 'Active accounts', value: adminOverview.active || ' - ' },
                 { label: 'Modules', value: adminOverview.modules },
                 { label: 'Roles', value: ROLES.length },
               ].map((item) => (
@@ -464,7 +464,7 @@ export default function Settings() {
                   <Avatar name={role.label} size="sm" tone={role.value === 'admin' ? 'rose' : role.value === 'doctor' ? 'sky' : role.value === 'nurse' ? 'lime' : 'brand'} />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-extrabold text-slate-800">{role.label}</p>
-                    <p className="text-[10px] text-slate-400">{stats?.active_count ?? 0} active · {viewCounts[role.value]}/{MODULES.length} modules</p>
+                    <p className="text-[10px] text-slate-400">{stats?.active_count ?? 0} active - {viewCounts[role.value]}/{MODULES.length} modules</p>
                   </div>
                   {role.value === 'admin' ? <Lock className="h-3.5 w-3.5 text-slate-300" /> : null}
                 </button>
@@ -479,7 +479,7 @@ export default function Settings() {
                 <h3 className="mt-1 text-base font-extrabold text-slate-900">{roleLabel(permRole)}</h3>
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                {permRole === 'admin' ? <Badge tone="rose"><Lock className="h-3 w-3" /> Full access · locked</Badge> : <Badge tone="slate">{viewCounts[permRole]}/{MODULES.length} modules visible</Badge>}
+                {permRole === 'admin' ? <Badge tone="rose"><Lock className="h-3 w-3" /> Full access - locked</Badge> : <Badge tone="slate">{viewCounts[permRole]}/{MODULES.length} modules visible</Badge>}
                 {permissionsDirty ? <Badge tone="amber">Unsaved changes</Badge> : <Badge tone="green">All changes saved</Badge>}
               </div>
             </div>
@@ -593,10 +593,10 @@ export default function Settings() {
               },
               { key: 'action', label: 'Action', render: (row) => <Badge tone={ACTION_TONES[row.action] || 'slate'}>{titleCase(row.action)}</Badge> },
               { key: 'module', label: 'Module', render: (row) => <span className="text-xs font-semibold text-slate-600">{titleCase(row.module)}</span> },
-              { key: 'entity_id', label: 'Entity', render: (row) => <span className="mono text-[11px] text-slate-400">{row.entity_id ? `#${row.entity_id}` : '—'}</span> },
+              { key: 'entity_id', label: 'Entity', render: (row) => <span className="mono text-[11px] text-slate-400">{row.entity_id ? `#${row.entity_id}` : ' - '}</span> },
               {
                 key: 'details', label: 'Details',
-                render: (row) => <span className="block max-w-[280px] truncate text-xs text-slate-500">{row.details?.message || (row.details ? JSON.stringify(row.details) : '—')}</span>,
+                render: (row) => <span className="block max-w-[280px] truncate text-xs text-slate-500">{row.details?.message || (row.details ? JSON.stringify(row.details) : ' - ')}</span>,
               },
               { key: 'open', label: '', align: 'right', render: () => <Eye className="ml-auto h-4 w-4 text-slate-300" /> },
             ]}
@@ -607,18 +607,18 @@ export default function Settings() {
 
       {tab === 'backup' ? (
         <div className="grid gap-5 xl:grid-cols-[1.3fr_1fr]">
-          <div className="relative overflow-hidden rounded-[24px] bg-[#082f2a] p-6 text-white sm:p-7">
+          <div className="relative overflow-hidden rounded-[24px] bg-[#0f1a2e] p-6 text-white sm:p-7">
             <div className="pointer-events-none absolute inset-0 grid-paper opacity-[0.13]" />
-            <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-lime-300/10 blur-3xl" />
+            <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-blue-500/10 blur-3xl" />
             <div className="relative">
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/10 text-lime-200 ring-1 ring-white/15"><DatabaseBackup className="h-5 w-5" /></span>
-              <p className="mt-5 text-[10px] font-extrabold uppercase tracking-[0.22em] text-lime-300/80">Portable data export</p>
+              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/10 text-blue-100 ring-1 ring-white/15"><DatabaseBackup className="h-5 w-5" /></span>
+              <p className="mt-5 text-[10px] font-extrabold uppercase tracking-[0.22em] text-blue-200/80">Portable data export</p>
               <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight">Application backup</h2>
               <p className="mt-2 max-w-lg text-sm leading-6 text-white/50">
                 Download every application table as a single JSON file. This backup is independent of the database engine and can be archived, inspected or used to migrate environments.
               </p>
               <div className="mt-6 flex flex-wrap gap-2">
-                {canEdit ? <Button variant="lime" icon={Download} loading={backupLoading} onClick={downloadBackup}>Download JSON backup</Button> : null}
+                {canEdit ? <Button variant="accent" icon={Download} loading={backupLoading} onClick={downloadBackup}>Download JSON backup</Button> : null}
                 <Button variant="outline" icon={RefreshCw} className="border-white/15 bg-white/[0.06] text-white hover:bg-white/10" onClick={() => setTab('audit')}>View audit trail</Button>
               </div>
               <div className="mt-6 grid grid-cols-2 gap-3 border-t border-white/10 pt-4 sm:grid-cols-4">
@@ -652,7 +652,7 @@ export default function Settings() {
                     <p className="text-xs font-extrabold text-slate-700">{group.label}</p>
                     <Badge tone="slate">{group.tables.length}</Badge>
                   </div>
-                  <p className="mt-1 text-[10px] leading-4 text-slate-400">{group.tables.join(' · ')}</p>
+                  <p className="mt-1 text-[10px] leading-4 text-slate-400">{group.tables.join(' - ')}</p>
                 </div>
               ))}
             </div>
@@ -667,7 +667,7 @@ export default function Settings() {
         open={Boolean(auditDetail)}
         onClose={() => setAuditDetail(null)}
         title="Audit event"
-        description={auditDetail ? `${titleCase(auditDetail.action)} · ${titleCase(auditDetail.module)} · ${formatDateTime(auditDetail.created_at)}` : ''}
+        description={auditDetail ? `${titleCase(auditDetail.action)} - ${titleCase(auditDetail.module)} - ${formatDateTime(auditDetail.created_at)}` : ''}
         size="lg"
         footer={<Button variant="outline" onClick={() => setAuditDetail(null)}>Close</Button>}
       >
@@ -676,7 +676,7 @@ export default function Settings() {
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="rounded-xl bg-slate-50 px-3.5 py-3">
                 <p className="text-[9px] font-extrabold uppercase tracking-wider text-slate-400">Actor</p>
-                <p className="mt-0.5 text-sm font-bold text-slate-800">{auditDetail.user_name || 'System'} · {roleLabel(auditDetail.role)}</p>
+                <p className="mt-0.5 text-sm font-bold text-slate-800">{auditDetail.user_name || 'System'} - {roleLabel(auditDetail.role)}</p>
               </div>
               <div className="rounded-xl bg-slate-50 px-3.5 py-3">
                 <p className="text-[9px] font-extrabold uppercase tracking-wider text-slate-400">Entity</p>
@@ -684,16 +684,16 @@ export default function Settings() {
               </div>
               <div className="rounded-xl bg-slate-50 px-3.5 py-3">
                 <p className="text-[9px] font-extrabold uppercase tracking-wider text-slate-400">IP address</p>
-                <p className="mt-0.5 text-sm font-bold text-slate-800">{auditDetail.ip_address || '—'}</p>
+                <p className="mt-0.5 text-sm font-bold text-slate-800">{auditDetail.ip_address || ' - '}</p>
               </div>
               <div className="rounded-xl bg-slate-50 px-3.5 py-3">
                 <p className="text-[9px] font-extrabold uppercase tracking-wider text-slate-400">User agent</p>
-                <p className="mt-0.5 truncate text-xs font-semibold text-slate-600">{auditDetail.user_agent || '—'}</p>
+                <p className="mt-0.5 truncate text-xs font-semibold text-slate-600">{auditDetail.user_agent || ' - '}</p>
               </div>
             </div>
             <div>
               <p className="mb-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-slate-500">Structured payload</p>
-              <pre className="max-h-72 overflow-auto rounded-2xl bg-[#082f2a] p-4 text-[11px] leading-5 text-lime-100/90">{auditDetailsText}</pre>
+              <pre className="max-h-72 overflow-auto rounded-2xl bg-[#0f1a2e] p-4 text-[11px] leading-5 text-lime-100/90">{auditDetailsText}</pre>
             </div>
           </div>
         ) : null}

@@ -286,14 +286,14 @@ export default function Staff() {
           <Avatar first={row.first_name} last={row.last_name} size="sm" tone={row.role === 'doctor' ? 'sky' : row.role === 'nurse' ? 'rose' : 'brand'} />
           <div>
             <p className="font-bold text-slate-800">{fullName(row)}</p>
-            <p className="mono text-[10px] text-slate-400">{row.employee_id} · {row.email}</p>
+            <p className="mono text-[10px] text-slate-400">{row.employee_id} - {row.email}</p>
           </div>
         </div>
       ),
     },
     { key: 'role', label: 'Role', render: (row) => <Badge tone={row.role === 'admin' ? 'violet' : row.role === 'doctor' ? 'blue' : 'slate'}>{roleLabel(row.role)}</Badge> },
     { key: 'department_name', label: 'Department', render: (row) => <div><p className="text-xs font-semibold text-slate-600">{row.department_name || 'Unassigned'}</p>{row.specialization ? <p className="text-[10px] text-slate-400">{row.specialization}</p> : null}</div> },
-    { key: 'phone', label: 'Phone', render: (row) => <span className="text-xs font-semibold text-slate-600">{row.phone || '—'}</span> },
+    { key: 'phone', label: 'Phone', render: (row) => <span className="text-xs font-semibold text-slate-600">{row.phone || ' - '}</span> },
     { key: 'joined_at', label: 'Joined', render: (row) => <span className="text-xs font-semibold text-slate-600">{formatDate(row.joined_at)}</span> },
     { key: 'is_active', label: 'Status', render: (row) => <Badge status={row.is_active ? 'active' : 'inactive'} dot /> },
     {
@@ -318,9 +318,9 @@ export default function Staff() {
       />
 
       <div className="mb-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="Team size" value={pagination?.total ?? '—'} icon={Users} tone="teal" footer={<span className="text-slate-400">{activeStaff} active on this page</span>} />
+        <StatCard label="Team size" value={pagination?.total ?? ' - '} icon={Users} tone="teal" footer={<span className="text-slate-400">{activeStaff} active on this page</span>} />
         <StatCard label="Doctors" value={doctors.length} icon={Stethoscope} tone="sky" footer={<span className="text-slate-400">available for scheduling</span>} />
-        <StatCard label="Present today" value={presentToday} icon={CheckCircle2} tone="lime" footer={<span className="text-slate-400">{formatDate(attendanceDate)}</span>} />
+        <StatCard label="Present today" value={presentToday} icon={CheckCircle2} tone="teal" footer={<span className="text-slate-400">{formatDate(attendanceDate)}</span>} />
         <StatCard label="Shifts today" value={todaysShifts} icon={CalendarClock} tone="amber" footer={<span className="text-slate-400">in the selected roster window</span>} />
       </div>
 
@@ -390,12 +390,12 @@ export default function Staff() {
         <DataTable
           rows={attendance}
           columns={[
-            { key: 'user_name', label: 'Team member', render: (row) => <div className="flex items-center gap-2.5"><Avatar first={row.user_name?.split(' ')[0]} last={row.user_name?.split(' ')[1]} size="xs" /><div><p className="font-bold text-slate-800">{row.user_name}</p><p className="mono text-[10px] text-slate-400">{row.employee_id} · {roleLabel(row.role)}</p></div></div> },
+            { key: 'user_name', label: 'Team member', render: (row) => <div className="flex items-center gap-2.5"><Avatar first={row.user_name?.split(' ')[0]} last={row.user_name?.split(' ')[1]} size="xs" /><div><p className="font-bold text-slate-800">{row.user_name}</p><p className="mono text-[10px] text-slate-400">{row.employee_id} - {roleLabel(row.role)}</p></div></div> },
             { key: 'attendance_date', label: 'Date', render: (row) => <span className="text-xs font-semibold text-slate-600">{formatDate(row.attendance_date)}</span> },
-            { key: 'check_in', label: 'Check in', render: (row) => <span className="text-xs font-semibold text-slate-600">{row.check_in ? formatTime(row.check_in) : '—'}</span> },
-            { key: 'check_out', label: 'Check out', render: (row) => <span className="text-xs font-semibold text-slate-600">{row.check_out ? formatTime(row.check_out) : '—'}</span> },
+            { key: 'check_in', label: 'Check in', render: (row) => <span className="text-xs font-semibold text-slate-600">{row.check_in ? formatTime(row.check_in) : ' - '}</span> },
+            { key: 'check_out', label: 'Check out', render: (row) => <span className="text-xs font-semibold text-slate-600">{row.check_out ? formatTime(row.check_out) : ' - '}</span> },
             { key: 'status', label: 'Status', render: (row) => <Badge status={row.status} dot /> },
-            { key: 'notes', label: 'Notes', render: (row) => <span className="block max-w-[220px] truncate text-xs text-slate-500">{row.notes || '—'}</span> },
+            { key: 'notes', label: 'Notes', render: (row) => <span className="block max-w-[220px] truncate text-xs text-slate-500">{row.notes || ' - '}</span> },
           ]}
           empty={{ title: 'No attendance recorded', description: `No attendance has been captured for ${formatDate(attendanceDate)}.`, action: can('staff', 'edit') ? <Button size="sm" variant="dark" icon={Plus} onClick={() => { setAttendanceForm({ ...emptyAttendance, attendance_date: attendanceDate }); setAttendanceModal(true); }}>Record attendance</Button> : null }}
         />
@@ -406,16 +406,16 @@ export default function Staff() {
           rows={shifts}
           columns={[
             { key: 'shift_date', label: 'Date', render: (row) => <span className="text-xs font-bold text-slate-700">{formatDate(row.shift_date)}</span> },
-            { key: 'user_name', label: 'Team member', render: (row) => <div><p className="font-bold text-slate-800">{row.user_name}</p><p className="mono text-[10px] text-slate-400">{row.employee_id} · {roleLabel(row.role)}</p></div> },
+            { key: 'user_name', label: 'Team member', render: (row) => <div><p className="font-bold text-slate-800">{row.user_name}</p><p className="mono text-[10px] text-slate-400">{row.employee_id} - {roleLabel(row.role)}</p></div> },
             { key: 'shift_type', label: 'Shift', render: (row) => <Badge tone={row.shift_type === 'night' ? 'violet' : row.shift_type === 'evening' ? 'amber' : 'blue'}>{titleCase(row.shift_type)}</Badge> },
-            { key: 'window', label: 'Hours', render: (row) => <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600"><Clock3 className="h-3 w-3 text-slate-400" /> {formatTime(row.start_time)} – {formatTime(row.end_time)}</span> },
-            { key: 'ward_name', label: 'Ward', render: (row) => <span className="text-xs text-slate-500">{row.ward_name || '—'}</span> },
+            { key: 'window', label: 'Hours', render: (row) => <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600"><Clock3 className="h-3 w-3 text-slate-400" /> {formatTime(row.start_time)}  -  {formatTime(row.end_time)}</span> },
+            { key: 'ward_name', label: 'Ward', render: (row) => <span className="text-xs text-slate-500">{row.ward_name || ' - '}</span> },
             { key: 'status', label: 'Status', render: (row) => <Badge status={row.status} /> },
             {
               key: 'actions', label: '', align: 'right', render: (row) => can('staff', 'edit') ? (
                 <div className="flex justify-end gap-1">
                   <button type="button" onClick={() => openShift(row)} className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700"><Pencil className="h-4 w-4" /></button>
-                  {can('staff', 'delete') ? <button type="button" onClick={() => setConfirm({ url: `/staff/shifts/${row.id}`, message: 'Shift removed', type: 'shift', title: 'Remove shift?', description: `${row.user_name} · ${formatDate(row.shift_date)}` })} className="rounded-lg p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-600"><Trash2 className="h-4 w-4" /></button> : null}
+                  {can('staff', 'delete') ? <button type="button" onClick={() => setConfirm({ url: `/staff/shifts/${row.id}`, message: 'Shift removed', type: 'shift', title: 'Remove shift?', description: `${row.user_name} - ${formatDate(row.shift_date)}` })} className="rounded-lg p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-600"><Trash2 className="h-4 w-4" /></button> : null}
                 </div>
               ) : null,
             },
@@ -430,16 +430,16 @@ export default function Staff() {
           columns={[
             { key: 'doctor_name', label: 'Doctor', render: (row) => <div className="flex items-center gap-2.5"><Avatar first={row.doctor_name?.split(' ')[0]} last={row.doctor_name?.split(' ')[1]} size="xs" tone="sky" /><p className="font-bold text-slate-800">Dr. {row.doctor_name}</p></div> },
             { key: 'day_of_week', label: 'Day', render: (row) => <span className="text-xs font-bold text-slate-700">{DAYS[row.day_of_week]}</span> },
-            { key: 'window', label: 'Hours', render: (row) => <span className="text-xs font-semibold text-slate-600">{formatTime(row.start_time)} – {formatTime(row.end_time)}</span> },
+            { key: 'window', label: 'Hours', render: (row) => <span className="text-xs font-semibold text-slate-600">{formatTime(row.start_time)}  -  {formatTime(row.end_time)}</span> },
             { key: 'slot_minutes', label: 'Slot', render: (row) => <Badge tone="slate">{row.slot_minutes} min</Badge> },
             { key: 'max_patients', label: 'Capacity', render: (row) => <span className="text-xs font-semibold text-slate-600">{row.max_patients} patients</span> },
-            { key: 'room_no', label: 'Room', render: (row) => <span className="text-xs text-slate-500">{row.room_no || '—'}</span> },
+            { key: 'room_no', label: 'Room', render: (row) => <span className="text-xs text-slate-500">{row.room_no || ' - '}</span> },
             { key: 'is_active', label: 'Status', render: (row) => <Badge status={row.is_active ? 'active' : 'inactive'} /> },
             {
               key: 'actions', label: '', align: 'right', render: (row) => can('staff', 'edit') ? (
                 <div className="flex justify-end gap-1">
                   <button type="button" onClick={() => openSchedule(row)} className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700"><Pencil className="h-4 w-4" /></button>
-                  {can('staff', 'delete') ? <button type="button" onClick={() => setConfirm({ url: `/staff/schedules/${row.id}`, message: 'Schedule deleted', type: 'schedule', title: 'Delete this schedule?', description: `Dr. ${row.doctor_name} · ${DAYS[row.day_of_week]}` })} className="rounded-lg p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-600"><Trash2 className="h-4 w-4" /></button> : null}
+                  {can('staff', 'delete') ? <button type="button" onClick={() => setConfirm({ url: `/staff/schedules/${row.id}`, message: 'Schedule deleted', type: 'schedule', title: 'Delete this schedule?', description: `Dr. ${row.doctor_name} - ${DAYS[row.day_of_week]}` })} className="rounded-lg p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-600"><Trash2 className="h-4 w-4" /></button> : null}
                 </div>
               ) : null,
             },
@@ -497,7 +497,7 @@ export default function Staff() {
         open={attendanceModal}
         onClose={() => setAttendanceModal(false)}
         title="Record attendance"
-        description="Attendance is unique per team member per day — recording again updates the entry."
+        description="Attendance is unique per team member per day  -  recording again updates the entry."
         size="md"
         footer={<div className="flex justify-end gap-2"><Button variant="outline" onClick={() => setAttendanceModal(false)}>Cancel</Button><Button variant="dark" loading={saving} onClick={saveAttendance}>Save attendance</Button></div>}
       >
@@ -505,7 +505,7 @@ export default function Staff() {
           <Field label="Team member" required className="sm:col-span-2">
             <Select value={attendanceForm.user_id} onChange={(event) => setAttendanceForm((current) => ({ ...current, user_id: event.target.value }))}>
               <option value="">Select a team member…</option>
-              {users.map((member) => <option key={member.id} value={member.id}>{fullName(member)} · {roleLabel(member.role)}</option>)}
+              {users.map((member) => <option key={member.id} value={member.id}>{fullName(member)} - {roleLabel(member.role)}</option>)}
             </Select>
           </Field>
           <Field label="Date" required><Input type="date" value={attendanceForm.attendance_date} onChange={(event) => setAttendanceForm((current) => ({ ...current, attendance_date: event.target.value }))} /></Field>
@@ -535,7 +535,7 @@ export default function Staff() {
           <Field label="Team member" required className="sm:col-span-2">
             <Select value={shiftForm.user_id} onChange={(event) => setShiftForm((current) => ({ ...current, user_id: event.target.value }))}>
               <option value="">Select a team member…</option>
-              {users.map((member) => <option key={member.id} value={member.id}>{fullName(member)} · {roleLabel(member.role)}</option>)}
+              {users.map((member) => <option key={member.id} value={member.id}>{fullName(member)} - {roleLabel(member.role)}</option>)}
             </Select>
           </Field>
           <Field label="Shift date" required><Input type="date" value={shiftForm.shift_date} onChange={(event) => setShiftForm((current) => ({ ...current, shift_date: event.target.value }))} /></Field>

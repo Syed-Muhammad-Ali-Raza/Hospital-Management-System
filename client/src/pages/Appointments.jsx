@@ -195,7 +195,7 @@ export default function Appointments() {
           <Avatar first={row.patient_name?.split(' ')[0]} last={row.patient_name?.split(' ')[1]} size="sm" tone="sky" />
           <div>
             <p className="font-bold text-slate-800">{row.patient_name}</p>
-            <p className="mono mt-0.5 text-[10px] text-slate-400">{row.patient_code} · {row.patient_phone || 'No phone'}</p>
+            <p className="mono mt-0.5 text-[10px] text-slate-400">{row.patient_code} - {row.patient_phone || 'No phone'}</p>
           </div>
         </div>
       ),
@@ -205,7 +205,7 @@ export default function Appointments() {
       render: (row) => (
         <div>
           <p className="text-sm font-bold text-slate-700">{formatDate(row.appointment_date)}</p>
-          <p className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-semibold text-slate-400"><Clock3 className="h-3 w-3" /> {formatTime(row.start_time)} – {formatTime(row.end_time)}</p>
+          <p className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-semibold text-slate-400"><Clock3 className="h-3 w-3" /> {formatTime(row.start_time)}  -  {formatTime(row.end_time)}</p>
         </div>
       ),
     },
@@ -246,9 +246,9 @@ export default function Appointments() {
       />
 
       <div className="mb-5 grid gap-4 sm:grid-cols-3">
-        <StatCard label="In this view" value={pagination?.total ?? '—'} icon={CalendarDays} tone="teal" footer={<span className="text-slate-400">{scope === 'today' ? 'scheduled today' : scope === 'upcoming' ? 'from today onward' : 'all appointments'}</span>} />
+        <StatCard label="In this view" value={pagination?.total ?? ' - '} icon={CalendarDays} tone="teal" footer={<span className="text-slate-400">{scope === 'today' ? 'scheduled today' : scope === 'upcoming' ? 'from today onward' : 'all appointments'}</span>} />
         <StatCard label="Awaiting care" value={stats.scheduled} icon={Clock3} tone="amber" footer={<span className="text-slate-400">on the current page</span>} />
-        <StatCard label="Completed" value={stats.completed} icon={CalendarCheck2} tone="lime" footer={<span className="text-slate-400">on the current page</span>} />
+        <StatCard label="Completed" value={stats.completed} icon={CalendarCheck2} tone="teal" footer={<span className="text-slate-400">on the current page</span>} />
       </div>
 
       <div className="mb-4 flex flex-col gap-3">
@@ -288,7 +288,7 @@ export default function Appointments() {
         open={modalOpen}
         onClose={() => setModalOpen(false)}
         title={editing ? 'Appointment details' : 'Book an appointment'}
-        description={editing ? `${editing.appointment_no} · ${editing.patient_name}` : 'Select a patient, doctor, date and an available slot.'}
+        description={editing ? `${editing.appointment_no} - ${editing.patient_name}` : 'Select a patient, doctor, date and an available slot.'}
         size="lg"
         footer={(
           <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-between">
@@ -314,13 +314,13 @@ export default function Appointments() {
             <Field label="Patient" required error={errors.patient_id} className="sm:col-span-2">
               <Select value={form.patient_id} onChange={(event) => update('patient_id', event.target.value)} error={errors.patient_id}>
                 <option value="">Select a patient…</option>
-                {patients.map((patient) => <option key={patient.id} value={patient.id}>{fullName(patient)} · {patient.patient_code}{patient.phone ? ` · ${patient.phone}` : ''}</option>)}
+                {patients.map((patient) => <option key={patient.id} value={patient.id}>{fullName(patient)} - {patient.patient_code}{patient.phone ? ` - ${patient.phone}` : ''}</option>)}
               </Select>
             </Field>
             <Field label="Doctor" required error={errors.doctor_id}>
               <Select value={form.doctor_id} onChange={(event) => update('doctor_id', event.target.value)} error={errors.doctor_id}>
                 <option value="">Select a doctor…</option>
-                {doctors.map((doctor) => <option key={doctor.id} value={doctor.id}>Dr. {fullName(doctor)}{doctor.specialization ? ` · ${doctor.specialization}` : ''}</option>)}
+                {doctors.map((doctor) => <option key={doctor.id} value={doctor.id}>Dr. {fullName(doctor)}{doctor.specialization ? ` - ${doctor.specialization}` : ''}</option>)}
               </Select>
             </Field>
             <Field label="Department">
@@ -361,7 +361,7 @@ export default function Appointments() {
                       disabled={!slot.available}
                       onClick={() => update('start_time', slot.startTime)}
                       className={`rounded-xl border px-2 py-2.5 text-center text-[11px] font-extrabold transition ${
-                        selected ? 'border-[#082f2a] bg-[#082f2a] text-white' : slot.available ? 'border-slate-200 bg-white text-slate-600 hover:border-brand-400 hover:bg-brand-50' : 'cursor-not-allowed border-slate-100 bg-slate-50 text-slate-300 line-through'
+                        selected ? 'border-[#0f1a2e] bg-[#0f1a2e] text-white' : slot.available ? 'border-slate-200 bg-white text-slate-600 hover:border-brand-300 hover:bg-brand-50' : 'cursor-not-allowed border-slate-100 bg-slate-50 text-slate-300 line-through'
                       }`}
                     >
                       {formatTime(slot.startTime)}

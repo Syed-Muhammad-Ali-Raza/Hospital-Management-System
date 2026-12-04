@@ -64,7 +64,7 @@ const SEARCH_ICONS = {
 function BrandMark({ compact = false }) {
   return (
     <div className="flex items-center gap-3">
-      <span className="relative grid h-10 w-10 place-items-center rounded-2xl bg-lime-300 text-[#082f2a] shadow-[0_0_0_4px_rgba(190,242,100,0.08)]">
+      <span className="relative grid h-10 w-10 place-items-center rounded-2xl bg-blue-500 text-white shadow-[0_0_0_4px_rgba(190,242,100,0.08)]">
         <HeartPulse className="h-5 w-5" strokeWidth={2.4} />
       </span>
       {!compact ? (
@@ -160,15 +160,15 @@ export default function Layout() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f4f6f0]">
-      <aside className="sidebar-grain fixed inset-y-0 left-0 z-50 hidden w-[252px] flex-col overflow-hidden border-r border-white/5 lg:flex">
+    <div className="min-h-screen bg-[#f6f8fc]">
+      <aside className="sidebar-surface fixed inset-y-0 left-0 z-50 hidden w-[252px] flex-col overflow-hidden border-r border-white/5 lg:flex">
         <SidebarContent sections={visibleSections} user={user} onLogout={handleLogout} />
       </aside>
 
       {mobileOpen ? (
         <div className="fixed inset-0 z-[70] lg:hidden">
-          <button type="button" aria-label="Close menu" onClick={() => setMobileOpen(false)} className="absolute inset-0 bg-[#061916]/60 backdrop-blur-sm" />
-          <aside className="sidebar-grain relative flex h-full w-[280px] flex-col overflow-hidden shadow-2xl">
+          <button type="button" aria-label="Close menu" onClick={() => setMobileOpen(false)} className="absolute inset-0 bg-[#0b1220]/60 backdrop-blur-sm" />
+          <aside className="sidebar-surface relative flex h-full w-[280px] flex-col overflow-hidden shadow-2xl">
             <div className="absolute right-3 top-3 z-10">
               <button type="button" onClick={() => setMobileOpen(false)} className="rounded-xl p-2 text-white/60 hover:bg-white/10">
                 <X className="h-5 w-5" />
@@ -180,7 +180,7 @@ export default function Layout() {
       ) : null}
 
       <div className="lg:pl-[252px]">
-        <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-[#f4f6f0]/85 backdrop-blur-xl">
+        <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-[#f6f8fc]/85 backdrop-blur-xl">
           <div className="flex h-[68px] items-center gap-3 px-4 sm:px-6 lg:px-8">
             <button type="button" onClick={() => setMobileOpen(true)} className="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 bg-white text-slate-600 lg:hidden">
               <Menu className="h-5 w-5" />
@@ -295,8 +295,8 @@ function SidebarContent({ sections, user, onLogout }) {
       <div className="mx-4 mb-5 rounded-2xl border border-white/10 bg-white/[0.055] p-3.5">
         <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.14em] text-brand-100/60">
           <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime-300 opacity-60" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-lime-300" />
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-500 opacity-60" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-blue-500" />
           </span>
           System online
         </div>
@@ -321,8 +321,8 @@ function SidebarContent({ sections, user, onLogout }) {
                 >
                   {({ isActive }) => (
                     <>
-                      {isActive ? <span className="absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-lime-300" /> : null}
-                      <item.icon className={cx('h-[17px] w-[17px] transition', isActive ? 'text-lime-300' : 'text-white/40 group-hover:text-white/70')} />
+                      {isActive ? <span className="absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-blue-500" /> : null}
+                      <item.icon className={cx('h-[17px] w-[17px] transition', isActive ? 'text-blue-300' : 'text-white/40 group-hover:text-white/70')} />
                       <span className="truncate">{item.label}</span>
                     </>
                   )}
@@ -334,7 +334,7 @@ function SidebarContent({ sections, user, onLogout }) {
       </nav>
       <div className="mx-3 mb-3 rounded-2xl border border-white/[0.07] bg-white/[0.035] p-3">
         <div className="flex items-center gap-2.5">
-          <Avatar first={user?.first_name} last={user?.last_name} size="sm" tone="lime" />
+          <Avatar first={user?.first_name} last={user?.last_name} size="sm" tone="teal" />
           <div className="min-w-0 flex-1">
             <p className="truncate text-xs font-extrabold text-white">{fullName(user)}</p>
             <p className="truncate text-[10px] text-white/40">{roleLabel(user?.role)}</p>
@@ -439,7 +439,7 @@ function CommandPalette({ open, onClose }) {
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-[90] flex items-start justify-center px-4 pt-[10vh] sm:pt-[14vh]">
-      <button type="button" aria-label="Close search" onClick={onClose} className="absolute inset-0 bg-[#061916]/50 backdrop-blur-[3px]" />
+      <button type="button" aria-label="Close search" onClick={onClose} className="absolute inset-0 bg-[#0b1220]/50 backdrop-blur-[3px]" />
       <div className="relative w-full max-w-2xl overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-soft">
         <div className="flex items-center gap-3 border-b border-slate-100 px-4 sm:px-5">
           <Search className="h-4 w-4 shrink-0 text-slate-400" />

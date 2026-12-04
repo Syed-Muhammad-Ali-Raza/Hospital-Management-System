@@ -59,7 +59,7 @@ export default function PatientFormModal({ open, onClose, patient, onSaved }) {
       open={open}
       onClose={onClose}
       title={patient ? 'Edit patient record' : 'Register a new patient'}
-      description={patient ? `Updating ${patient.first_name} ${patient.last_name} · ${patient.patient_code}` : 'Create a patient file. A patient code is generated automatically.'}
+      description={patient ? `Updating ${patient.first_name} ${patient.last_name} - ${patient.patient_code}` : 'Create a patient file. A patient code is generated automatically.'}
       size="lg"
       footer={(
         <div className="flex justify-end gap-2">
@@ -140,7 +140,7 @@ export default function PatientFormModal({ open, onClose, patient, onSaved }) {
 
         <FormSection title="Clinical notes" description="Allergies and history are surfaced during prescribing.">
           <Field label="Known allergies" className="sm:col-span-2">
-            <Textarea rows={2} value={form.allergies || ''} onChange={(event) => update('allergies', event.target.value)} placeholder="e.g. Penicillin, peanuts — or 'None known'" />
+            <Textarea rows={2} value={form.allergies || ''} onChange={(event) => update('allergies', event.target.value)} placeholder="e.g. Penicillin, peanuts  -  or 'None known'" />
           </Field>
           <Field label="Medical history" className="sm:col-span-2">
             <Textarea rows={3} value={form.medical_history || ''} onChange={(event) => update('medical_history', event.target.value)} placeholder="Chronic conditions, past surgeries, family history…" />

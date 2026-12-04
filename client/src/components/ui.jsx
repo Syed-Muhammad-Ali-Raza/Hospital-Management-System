@@ -8,8 +8,8 @@ import { cx, initials, titleCase } from '../lib/format';
 
 const buttonVariants = {
   primary: 'bg-brand-600 text-white shadow-sm hover:bg-brand-700 focus-visible:ring-brand-500/30',
-  dark: 'bg-[#082f2a] text-white shadow-sm hover:bg-[#0b423a] focus-visible:ring-brand-700/30',
-  lime: 'bg-lime-300 text-[#10231f] shadow-sm hover:bg-lime-200 focus-visible:ring-lime-400/40',
+  dark: 'bg-[#0f1a2e] text-white shadow-sm hover:bg-[#1a2f52] focus-visible:ring-brand-700/30',
+  lime: 'bg-blue-500 text-white shadow-sm hover:bg-blue-400 focus-visible:ring-blue-400/30',
   outline: 'border border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50 focus-visible:ring-slate-300/40',
   ghost: 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus-visible:ring-slate-300/40',
   danger: 'bg-rose-600 text-white shadow-sm hover:bg-rose-700 focus-visible:ring-rose-400/30',
@@ -103,7 +103,7 @@ export function Modal({ open, onClose, title, description, children, footer, siz
 
   return createPortal(
     <div className="fixed inset-0 z-[80] flex items-end justify-center p-0 sm:items-center sm:p-6">
-      <button type="button" aria-label="Close dialog" className="absolute inset-0 bg-[#061916]/55 backdrop-blur-[3px]" onClick={onClose} />
+      <button type="button" aria-label="Close dialog" className="absolute inset-0 bg-[#0b1220]/55 backdrop-blur-[3px]" onClick={onClose} />
       <div className={cx('relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-[26px] bg-white shadow-soft sm:rounded-[26px]', widths[size])}>
         <div className="flex items-start justify-between gap-4 border-b border-slate-100 px-5 py-5 sm:px-7">
           <div>
@@ -124,7 +124,7 @@ export function Modal({ open, onClose, title, description, children, footer, siz
 
 const badgeTones = {
   green: 'bg-emerald-50 text-emerald-700 ring-emerald-600/10',
-  lime: 'bg-lime-100 text-lime-800 ring-lime-600/10',
+  lime: 'bg-blue-50 text-blue-700 ring-blue-600/10',
   amber: 'bg-amber-50 text-amber-700 ring-amber-600/10',
   rose: 'bg-rose-50 text-rose-700 ring-rose-600/10',
   blue: 'bg-sky-50 text-sky-700 ring-sky-600/10',
@@ -175,7 +175,7 @@ export function PageHeader({ eyebrow, title, description, actions, children }) {
 export function StatCard({ label, value, icon: Icon, tone = 'teal', footer, valueClassName = '' }) {
   const tones = {
     teal: 'bg-brand-50 text-brand-700',
-    lime: 'bg-lime-100 text-lime-800',
+    lime: 'bg-blue-50 text-blue-700',
     sky: 'bg-sky-50 text-sky-600',
     rose: 'bg-rose-50 text-rose-600',
     amber: 'bg-amber-50 text-amber-600',
@@ -203,7 +203,7 @@ export function Avatar({ first, last, name, size = 'md', tone = 'brand' }) {
   const sizes = { xs: 'h-7 w-7 text-[10px]', sm: 'h-9 w-9 text-xs', md: 'h-11 w-11 text-sm', lg: 'h-16 w-16 text-xl' };
   const tones = {
     brand: 'bg-brand-100 text-brand-800',
-    lime: 'bg-lime-100 text-lime-800',
+    lime: 'bg-blue-50 text-blue-700',
     sky: 'bg-sky-100 text-sky-700',
     rose: 'bg-rose-100 text-rose-700',
     slate: 'bg-slate-100 text-slate-600',
@@ -251,7 +251,7 @@ export function Tabs({ items, value, onChange, className = '' }) {
             onClick={() => onChange(item.value)}
             className={cx(
               'flex shrink-0 items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition',
-              active ? 'bg-[#082f2a] text-white shadow-sm' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-800',
+              active ? 'bg-[#0f1a2e] text-white shadow-sm' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-800',
             )}
           >
             {item.label}

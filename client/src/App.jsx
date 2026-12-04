@@ -2,6 +2,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
 import { PageLoader } from './components/ui';
 import Layout from './components/Layout';
+import Landing from './pages/Landing';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import Patients from './pages/Patients';
@@ -24,10 +25,10 @@ function Protected({ children }) {
   const location = useLocation();
   if (loading) {
     return (
-      <div className="grid min-h-screen place-items-center bg-[#f4f6f0]">
+      <div className="grid min-h-screen place-items-center bg-[var(--canvas)]">
         <div className="flex flex-col items-center gap-4">
-          <div className="grid h-14 w-14 place-items-center rounded-2xl bg-[#082f2a] text-lime-300 shadow-soft">
-            <span className="h-6 w-6 animate-spin rounded-full border-2 border-lime-300/30 border-t-lime-300" />
+          <div className="grid h-14 w-14 place-items-center rounded-2xl bg-[#0f1a2e] text-blue-300 shadow-soft">
+            <span className="h-6 w-6 animate-spin rounded-full border-2 border-blue-300/30 border-t-blue-300" />
           </div>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">Preparing workspace</p>
         </div>
@@ -44,8 +45,8 @@ function Guard({ module, children }) {
     return (
       <div className="panel mx-auto mt-10 max-w-lg p-10 text-center">
         <p className="eyebrow">Access restricted</p>
-        <h2 className="mt-2 text-2xl font-extrabold text-slate-900">You don’t have access to this module</h2>
-        <p className="mt-2 text-sm text-slate-500">Ask an administrator to adjust your role permissions in Settings → Access control.</p>
+        <h2 className="mt-2 text-2xl font-extrabold text-slate-900">You don't have access to this module</h2>
+        <p className="mt-2 text-sm text-slate-500">Ask an administrator to adjust your role permissions in Settings &gt; Access control.</p>
       </div>
     );
   }
@@ -55,8 +56,11 @@ function Guard({ module, children }) {
 export default function App() {
   return (
     <Routes>
+      <Route path="/" element={<Landing />} />
       <Route path="/login" element={<Login />} />
+      <Route path="/dashboard" element={<Navigate to="/app" replace />} />
       <Route
+        path="/app"
         element={(
           <Protected>
             <Layout />
@@ -64,7 +68,7 @@ export default function App() {
         )}
       >
         <Route index element={<Guard module="dashboard"><Dashboard /></Guard>} />
-        <Route path="dashboard" element={<Navigate to="/" replace />} />
+        <Route path="dashboard" element={<Navigate to="/app" replace />} />
         <Route path="patients" element={<Guard module="patients"><Patients /></Guard>} />
         <Route path="patients/:id" element={<Guard module="patients"><PatientDetail /></Guard>} />
         <Route path="appointments" element={<Guard module="appointments"><Appointments /></Guard>} />
@@ -80,6 +84,7 @@ export default function App() {
         <Route path="profile" element={<Profile />} />
         <Route path="*" element={<NotFound />} />
       </Route>
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 }

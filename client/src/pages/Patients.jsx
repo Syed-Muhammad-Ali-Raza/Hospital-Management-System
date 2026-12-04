@@ -110,7 +110,7 @@ export default function Patients() {
       label: 'Contact',
       render: (row) => (
         <div>
-          <p className="text-sm font-semibold text-slate-700">{row.phone || '—'}</p>
+          <p className="text-sm font-semibold text-slate-700">{row.phone || ' - '}</p>
           <p className="mt-0.5 max-w-[190px] truncate text-[11px] text-slate-400">{row.email || 'No email on file'}</p>
         </div>
       ),
@@ -175,15 +175,15 @@ export default function Patients() {
       <PageHeader
         eyebrow="Patient registry"
         title="Patients"
-        description="A single longitudinal file for every person in your care — demographics, encounters, diagnostics and billing."
+        description="A single longitudinal file for every person in your care  -  demographics, encounters, diagnostics and billing."
         actions={can('patients', 'create') ? (
           <Button variant="dark" icon={UserPlus} onClick={() => { setEditing(null); setFormOpen(true); }}>Register patient</Button>
         ) : null}
       />
 
       <div className="mb-5 grid gap-4 sm:grid-cols-3">
-        <StatCard label="Registry size" value={pagination?.total ?? '—'} icon={Users} tone="teal" footer={<span className="text-slate-400">matching current filters</span>} />
-        <StatCard label="Active on this page" value={activeCount} icon={ShieldCheck} tone="lime" footer={<span className="text-slate-400">with full clinical access</span>} />
+        <StatCard label="Registry size" value={pagination?.total ?? ' - '} icon={Users} tone="teal" footer={<span className="text-slate-400">matching current filters</span>} />
+        <StatCard label="Active on this page" value={activeCount} icon={ShieldCheck} tone="teal" footer={<span className="text-slate-400">with full clinical access</span>} />
         <StatCard label="Records loaded" value={rows.length} icon={Activity} tone="sky" footer={<span className="text-slate-400">page {page} of {pagination?.totalPages || 1}</span>} />
       </div>
 
@@ -233,7 +233,7 @@ export default function Patients() {
         onConfirm={deactivate}
         loading={deleting}
         title="Deactivate patient record?"
-        description={deactivating ? `${fullName(deactivating)} · ${deactivating.patient_code} will remain in history but leave the active registry.` : ''}
+        description={deactivating ? `${fullName(deactivating)} - ${deactivating.patient_code} will remain in history but leave the active registry.` : ''}
         confirmLabel="Deactivate record"
       />
     </div>

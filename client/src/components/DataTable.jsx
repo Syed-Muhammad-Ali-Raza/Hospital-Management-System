@@ -47,7 +47,7 @@ export function DataTable({ columns, rows = [], loading = false, rowKey = 'id', 
               >
                 {columns.map((column) => (
                   <td key={column.key} className={cx('table-cell', column.align === 'right' && 'text-right', column.cellClassName)}>
-                    {column.render ? column.render(row) : row[column.key] ?? '—'}
+                    {column.render ? column.render(row) : row[column.key] ?? ' - '}
                   </td>
                 ))}
               </tr>
@@ -69,7 +69,7 @@ export function Pagination({ pagination, page, onPage }) {
   return (
     <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
       <p className="text-xs font-semibold text-slate-500">
-        Showing <span className="text-slate-800">{from}–{to}</span> of <span className="text-slate-800">{total}</span>
+        Showing <span className="text-slate-800">{from} - {to}</span> of <span className="text-slate-800">{total}</span>
       </p>
       <div className="flex items-center gap-1.5">
         <button
@@ -91,7 +91,7 @@ export function Pagination({ pagination, page, onPage }) {
               className={cx(
                 'h-8 min-w-8 rounded-lg border px-2 text-xs font-bold transition',
                 item === page
-                  ? 'border-[#082f2a] bg-[#082f2a] text-white'
+                  ? 'border-[#0f1a2e] bg-[#0f1a2e] text-white'
                   : 'border-slate-200 bg-white text-slate-500 hover:bg-slate-50',
               )}
             >

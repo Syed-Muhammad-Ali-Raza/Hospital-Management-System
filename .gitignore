@@ -7,3 +7,6 @@ server/uploads/*
 *.log
 .DS_Store
 .pgdata/
+
+.vercel/
+

@@ -264,7 +264,7 @@ export default function Pharmacy() {
           <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl ${row.stock_status === 'ok' ? 'bg-brand-50 text-brand-700' : row.stock_status === 'expired' || row.stock_status === 'out' ? 'bg-rose-50 text-rose-600' : 'bg-amber-50 text-amber-600'}`}><Pill className="h-4 w-4" /></span>
           <div>
             <p className="font-bold text-slate-800">{row.name}</p>
-            <p className="text-[11px] text-slate-400">{row.generic_name || row.category || '—'} · {row.unit}</p>
+            <p className="text-[11px] text-slate-400">{row.generic_name || row.category || ' - '} - {row.unit}</p>
           </div>
         </div>
       ),
@@ -273,7 +273,7 @@ export default function Pharmacy() {
     { key: 'stock_status', label: 'Stock health', render: (row) => <Badge status={row.stock_status}>{row.stock_status === 'ok' ? 'Healthy' : row.stock_status === 'low' ? 'Low stock' : row.stock_status === 'out' ? 'Out of stock' : row.stock_status === 'expired' ? 'Expired' : 'Expiring'}</Badge> },
     { key: 'expiry_date', label: 'Expiry', render: (row) => <span className="text-xs font-semibold text-slate-600">{formatDate(row.expiry_date)}</span> },
     { key: 'selling_price', label: 'Price', align: 'right', render: (row) => <span className="font-semibold">{formatCurrency(row.selling_price)}</span> },
-    { key: 'supplier_name', label: 'Supplier', render: (row) => <span className="text-xs text-slate-500">{row.supplier_name || '—'}</span> },
+    { key: 'supplier_name', label: 'Supplier', render: (row) => <span className="text-xs text-slate-500">{row.supplier_name || ' - '}</span> },
     {
       key: 'actions', label: '', align: 'right', render: (row) => can('pharmacy', 'edit') ? (
         <div className="flex justify-end gap-1">
@@ -303,7 +303,7 @@ export default function Pharmacy() {
         <StatCard label="Pending prescriptions" value={prescriptions.filter((row) => row.status === 'pending').length} icon={ClipboardList} tone="amber" footer={<span className="text-slate-400">awaiting dispensing</span>} />
         <StatCard label="Low stock" value={alerts.lowStock.length} icon={AlertTriangle} tone="rose" footer={<span className="text-slate-400">at or below reorder level</span>} />
         <StatCard label="Expiring soon" value={alerts.expiringSoon.length} icon={CalendarClock} tone="amber" footer={<span className="text-slate-400">within the next 60 days</span>} />
-        <StatCard label="Medicine catalog" value={medicinePagination?.total ?? '—'} icon={Package2} tone="teal" footer={<span className="text-slate-400">active formulations</span>} />
+        <StatCard label="Medicine catalog" value={medicinePagination?.total ?? ' - '} icon={Package2} tone="teal" footer={<span className="text-slate-400">active formulations</span>} />
       </div>
 
       <div className="mb-4">
@@ -401,7 +401,7 @@ export default function Pharmacy() {
         </>
       ) : null}
 
-      <Modal open={Boolean(detail)} onClose={() => setDetail(null)} title={detail ? `Prescription ${detail.prescription_no}` : 'Prescription'} description={detail ? `${detail.patient_name} · ${detail.patient_code} · ${detail.doctor_name}` : ''} size="lg"
+      <Modal open={Boolean(detail)} onClose={() => setDetail(null)} title={detail ? `Prescription ${detail.prescription_no}` : 'Prescription'} description={detail ? `${detail.patient_name} - ${detail.patient_code} - ${detail.doctor_name}` : ''} size="lg"
         footer={(
           <div className="flex justify-end gap-2">
             <Button variant="outline" onClick={() => setDetail(null)}>Close</Button>
@@ -423,8 +423,8 @@ export default function Pharmacy() {
                   {(detail.items || []).map((item) => (
                     <tr key={item.id} className="border-b border-slate-50 last:border-0">
                       <td className="table-cell font-bold text-slate-800">{item.medicine_name}</td>
-                      <td className="table-cell">{item.dosage || '—'}</td>
-                      <td className="table-cell">{item.frequency || '—'}</td>
+                      <td className="table-cell">{item.dosage || ' - '}</td>
+                      <td className="table-cell">{item.frequency || ' - '}</td>
                       <td className="table-cell text-right">{item.duration_days}</td>
                       <td className="table-cell text-right font-semibold">{item.quantity}</td>
                       <td className="table-cell text-right"><Badge status={item.stock_quantity >= item.quantity ? 'green' : 'rose'}>{item.stock_quantity}</Badge></td>
@@ -460,13 +460,13 @@ export default function Pharmacy() {
         </form>
       </Modal>
 
-      <Modal open={Boolean(stockModal)} onClose={() => setStockModal(null)} title="Adjust stock" description={stockModal ? `${stockModal.name} · ${stockModal.stock_quantity} ${stockModal.unit} on hand` : ''} size="sm"
+      <Modal open={Boolean(stockModal)} onClose={() => setStockModal(null)} title="Adjust stock" description={stockModal ? `${stockModal.name} - ${stockModal.stock_quantity} ${stockModal.unit} on hand` : ''} size="sm"
         footer={<div className="flex justify-end gap-2"><Button variant="outline" onClick={() => setStockModal(null)}>Cancel</Button><Button variant="dark" loading={saving} onClick={saveStock}>Record movement</Button></div>}
       >
         <form onSubmit={saveStock} className="space-y-4">
           <div className="grid grid-cols-3 gap-2">
             {[['in', 'Stock in', ArrowDownToLine], ['out', 'Stock out', ArrowUpFromLine], ['adjustment', 'Set exact', Package2]].map(([value, label, Icon]) => (
-              <button key={value} type="button" onClick={() => setStockForm((current) => ({ ...current, type: value }))} className={`rounded-xl border px-2 py-3 text-center text-[11px] font-bold transition ${stockForm.type === value ? 'border-[#082f2a] bg-[#082f2a] text-white' : 'border-slate-200 bg-white text-slate-500 hover:border-brand-300'}`}>
+              <button key={value} type="button" onClick={() => setStockForm((current) => ({ ...current, type: value }))} className={`rounded-xl border px-2 py-3 text-center text-[11px] font-bold transition ${stockForm.type === value ? 'border-[#0f1a2e] bg-[#0f1a2e] text-white' : 'border-slate-200 bg-white text-slate-500 hover:border-brand-300'}`}>
                 <Icon className="mx-auto mb-1 h-4 w-4" />{label}
               </button>
             ))}

@@ -291,7 +291,7 @@ export default function Laboratory() {
       <PageHeader
         eyebrow="Diagnostics"
         title="Laboratory"
-        description="Order investigations, track sample collection and enter results with clinical flags — all linked to the patient file."
+        description="Order investigations, track sample collection and enter results with clinical flags  -  all linked to the patient file."
         actions={(
           <div className="flex flex-wrap gap-2">
             {can('laboratory', 'create') ? <Button variant="outline" icon={Plus} onClick={() => openTest(null)}>Add test</Button> : null}
@@ -303,7 +303,7 @@ export default function Laboratory() {
       <div className="mb-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Awaiting sample" value={stats.pending} icon={ClipboardList} tone="amber" footer={<span className="text-slate-400">requests in the current view</span>} />
         <StatCard label="In process" value={stats.active} icon={Beaker} tone="sky" footer={<span className="text-slate-400">collected or processing</span>} />
-        <StatCard label="Completed" value={stats.completed} icon={Check} tone="lime" footer={<span className="text-slate-400">results released</span>} />
+        <StatCard label="Completed" value={stats.completed} icon={Check} tone="teal" footer={<span className="text-slate-400">results released</span>} />
         <StatCard label="Test catalog" value={tests.length} icon={FlaskConical} tone="teal" footer={<span className="text-slate-400">available investigations</span>} />
       </div>
 
@@ -350,9 +350,9 @@ export default function Laboratory() {
         <DataTable
           rows={catalogTests}
           columns={[
-            { key: 'name', label: 'Investigation', render: (row) => <div className="flex items-center gap-2.5"><span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-50 text-brand-700"><FlaskConical className="h-4 w-4" /></span><div><p className="font-bold text-slate-800">{row.name}</p><p className="mono text-[10px] text-slate-400">{row.code}{row.category ? ` · ${row.category}` : ''}</p></div></div> },
-            { key: 'sample_type', label: 'Sample', render: (row) => <span className="text-xs font-semibold text-slate-600">{row.sample_type || '—'}</span> },
-            { key: 'normal_range', label: 'Reference', render: (row) => <span className="text-xs text-slate-500">{row.normal_range || '—'}{row.unit ? ` ${row.unit}` : ''}</span> },
+            { key: 'name', label: 'Investigation', render: (row) => <div className="flex items-center gap-2.5"><span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-50 text-brand-700"><FlaskConical className="h-4 w-4" /></span><div><p className="font-bold text-slate-800">{row.name}</p><p className="mono text-[10px] text-slate-400">{row.code}{row.category ? ` - ${row.category}` : ''}</p></div></div> },
+            { key: 'sample_type', label: 'Sample', render: (row) => <span className="text-xs font-semibold text-slate-600">{row.sample_type || ' - '}</span> },
+            { key: 'normal_range', label: 'Reference', render: (row) => <span className="text-xs text-slate-500">{row.normal_range || ' - '}{row.unit ? ` ${row.unit}` : ''}</span> },
             { key: 'turnaround_hours', label: 'TAT', render: (row) => <span className="text-xs font-semibold text-slate-600">{row.turnaround_hours}h</span> },
             { key: 'price', label: 'Price', align: 'right', render: (row) => <span className="font-semibold">{formatCurrency(row.price)}</span> },
             { key: 'is_active', label: 'Status', render: (row) => <Badge status={row.is_active ? 'active' : 'inactive'} /> },
@@ -373,7 +373,7 @@ export default function Laboratory() {
         open={Boolean(detail)}
         onClose={() => setDetail(null)}
         title={detail ? `Lab request ${detail.request_no}` : 'Lab request'}
-        description={detail ? `${detail.patient_name} · ${detail.patient_code} · ordered by ${detail.doctor_name}` : ''}
+        description={detail ? `${detail.patient_name} - ${detail.patient_code} - ordered by ${detail.doctor_name}` : ''}
         size="xl"
         footer={(
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
@@ -395,7 +395,7 @@ export default function Laboratory() {
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <InlineStat label="Status" value={titleCase(detail.status)} />
               <InlineStat label="Priority" value={titleCase(detail.priority)} />
-              <InlineStat label="Age / gender" value={`${calcAge(detail.patient_dob)} · ${titleCase(detail.patient_gender)}`} />
+              <InlineStat label="Age / gender" value={`${calcAge(detail.patient_dob)} - ${titleCase(detail.patient_gender)}`} />
               <InlineStat label="Requested" value={formatDateTime(detail.requested_at)} />
             </div>
             {detail.notes ? <p className="rounded-xl bg-slate-50 p-3 text-xs leading-5 text-slate-600">{detail.notes}</p> : null}
@@ -414,7 +414,7 @@ export default function Laboratory() {
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div>
                           <p className="text-sm font-extrabold text-slate-800">{item.test_name}</p>
-                          <p className="mono text-[10px] text-slate-400">{item.test_code} · {item.sample_type || 'Sample'} · Ref {item.normal_range || '—'} {item.unit || ''}</p>
+                          <p className="mono text-[10px] text-slate-400">{item.test_code} - {item.sample_type || 'Sample'} - Ref {item.normal_range || ' - '} {item.unit || ''}</p>
                         </div>
                         <Badge status={item.status} />
                       </div>
@@ -433,8 +433,8 @@ export default function Laboratory() {
                       {item.result_value ? (
                         <p className="mt-2 text-[11px] font-semibold text-slate-500">
                           Released: <span className="text-slate-800">{item.result_value}</span>
-                          {item.result_flag ? <> · <Badge status={item.result_flag === 'low' ? 'low_result' : item.result_flag}>{titleCase(item.result_flag)}</Badge></> : null}
-                          {item.completed_at ? <span className="text-slate-400"> · {formatDateTime(item.completed_at)}</span> : null}
+                          {item.result_flag ? <> - <Badge status={item.result_flag === 'low' ? 'low_result' : item.result_flag}>{titleCase(item.result_flag)}</Badge></> : null}
+                          {item.completed_at ? <span className="text-slate-400"> - {formatDateTime(item.completed_at)}</span> : null}
                         </p>
                       ) : null}
                     </div>
@@ -462,7 +462,7 @@ export default function Laboratory() {
             <Field label="Patient" required error={requestErrors.patient_id} className="sm:col-span-2">
               <Select value={requestForm.patient_id} onChange={(event) => setRequestForm((current) => ({ ...current, patient_id: event.target.value }))}>
                 <option value="">Select an active patient…</option>
-                {patients.map((patient) => <option key={patient.id} value={patient.id}>{fullName(patient)} · {patient.patient_code}</option>)}
+                {patients.map((patient) => <option key={patient.id} value={patient.id}>{fullName(patient)} - {patient.patient_code}</option>)}
               </Select>
             </Field>
             <Field label="Ordering doctor" required error={requestErrors.doctor_id}>
@@ -498,7 +498,7 @@ export default function Laboratory() {
                       <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-md border ${selected ? 'border-brand-600 bg-brand-600 text-white' : 'border-slate-300 bg-white'}`}>{selected ? <Check className="h-3.5 w-3.5" /> : null}</span>
                       <div>
                         <p className="text-xs font-bold text-slate-800">{test.name}</p>
-                        <p className="mono text-[10px] text-slate-400">{test.code} · {test.sample_type || 'Sample'} · {test.turnaround_hours}h</p>
+                        <p className="mono text-[10px] text-slate-400">{test.code} - {test.sample_type || 'Sample'} - {test.turnaround_hours}h</p>
                       </div>
                     </div>
                     <span className="text-xs font-bold text-slate-600">{formatCurrency(test.price)}</span>
@@ -511,7 +511,7 @@ export default function Laboratory() {
           <Field label="Clinical notes">
             <Textarea rows={2} value={requestForm.notes} onChange={(event) => setRequestForm((current) => ({ ...current, notes: event.target.value }))} placeholder="Relevant symptoms, suspected diagnosis or special instructions…" />
           </Field>
-          <p className="rounded-xl bg-slate-50 px-3 py-2.5 text-[11px] font-semibold text-slate-500">{requestForm.test_ids.length} test(s) selected{requestForm.test_ids.length ? ` · ${formatCurrency(requestForm.test_ids.reduce((sum, id) => sum + Number(tests.find((test) => test.id === id)?.price || 0), 0))} estimated` : ''}</p>
+          <p className="rounded-xl bg-slate-50 px-3 py-2.5 text-[11px] font-semibold text-slate-500">{requestForm.test_ids.length} test(s) selected{requestForm.test_ids.length ? ` - ${formatCurrency(requestForm.test_ids.reduce((sum, id) => sum + Number(tests.find((test) => test.id === id)?.price || 0), 0))} estimated` : ''}</p>
           <button type="submit" className="hidden" />
         </form>
       </Modal>
@@ -529,7 +529,7 @@ export default function Laboratory() {
           <Field label="Test name" required><Input value={testForm.name} onChange={(event) => setTestForm((current) => ({ ...current, name: event.target.value }))} placeholder="e.g. Complete blood count" required /></Field>
           <Field label="Category"><Input value={testForm.category} onChange={(event) => setTestForm((current) => ({ ...current, category: event.target.value }))} placeholder="Haematology, biochemistry…" /></Field>
           <Field label="Sample type"><Input value={testForm.sample_type} onChange={(event) => setTestForm((current) => ({ ...current, sample_type: event.target.value }))} placeholder="Blood, urine, swab…" /></Field>
-          <Field label="Normal range"><Input value={testForm.normal_range} onChange={(event) => setTestForm((current) => ({ ...current, normal_range: event.target.value }))} placeholder="e.g. 4.5 – 11.0" /></Field>
+          <Field label="Normal range"><Input value={testForm.normal_range} onChange={(event) => setTestForm((current) => ({ ...current, normal_range: event.target.value }))} placeholder="e.g. 4.5  -  11.0" /></Field>
           <Field label="Unit"><Input value={testForm.unit} onChange={(event) => setTestForm((current) => ({ ...current, unit: event.target.value }))} placeholder="e.g. x10⁹/L" /></Field>
           <Field label="Price"><Input type="number" min="0" step="0.01" value={testForm.price} onChange={(event) => setTestForm((current) => ({ ...current, price: event.target.value }))} /></Field>
           <Field label="Turnaround (hours)"><Input type="number" min="1" max="720" value={testForm.turnaround_hours} onChange={(event) => setTestForm((current) => ({ ...current, turnaround_hours: event.target.value }))} /></Field>

@@ -1,8 +1,8 @@
 # Syed Medical Core
 
-A complete, production-shaped hospital management system for a multi-department clinic or hospital. SYED MEDICAL CORE covers the full patient journey — registration, scheduling, outpatient and inpatient care, pharmacy, diagnostics, billing, inventory and analytics — behind a role-based admin workspace.
+A complete, production-shaped hospital management system for a multi-department clinic or hospital. SYED MEDICAL CORE covers the full patient journey  -  registration, scheduling, outpatient and inpatient care, pharmacy, diagnostics, billing, inventory and analytics  -  behind a role-based admin workspace.
 
-The interface uses a **clinical editorial** design language: deep evergreen navigation (`#082f2a`), a warm bone canvas (`#f4f6f0`), lime accents, Manrope display type and DM Mono for codes and figures. It is intentionally not a stock dashboard template.
+The interface uses a clean clinical design language: a deep navy sidebar, a soft blue/teal accent palette, warm off-white surfaces, Manrope/DM Sans typography, and clear data-first layouts. It includes a public landing page and a role-aware workspace.
 
 ## Screens
 
@@ -271,7 +271,7 @@ Responses follow:
 { "success": false, "message": "…", "details": null }
 ```
 
-### Auth — `/auth`
+### Auth  -  `/auth`
 
 | Method | Path | Notes |
 | --- | --- | --- |
@@ -280,65 +280,65 @@ Responses follow:
 | POST | `/change-password` | `{ currentPassword, newPassword }`. |
 | POST | `/logout` | Audit event. |
 
-### Dashboard — `/dashboard`
+### Dashboard  -  `/dashboard`
 
 `GET /stats`, `GET /charts`, `GET /today-appointments`, `GET /alerts`.
 
-### Patients — `/patients`
+### Patients  -  `/patients`
 
 `GET /`, `GET /lookup`, `POST /`, `GET /:id`, `PUT /:id`, `DELETE /:id` (soft deactivate),
 `POST /:id/documents` (multipart), `DELETE /documents/:documentId`.
 
 Query: `page`, `limit`, `search`, `status`, `gender`, `bloodGroup`, `sortBy`, `sortDir`.
 
-### Appointments — `/appointments`
+### Appointments  -  `/appointments`
 
 `GET /slots`, `GET /`, `POST /`, `GET /:id`, `PUT /:id`, `PATCH /:id/status`, `DELETE /:id` (cancel).
 
-### Staff — `/staff`
+### Staff  -  `/staff`
 
 `GET /doctors`, `GET|POST /users`, `GET|PUT|DELETE /users/:id`,
 `GET|POST /attendance`, `GET|POST|PUT|DELETE /shifts`, `GET|POST|PUT|DELETE /schedules`.
 
-### Departments — `/departments`
+### Departments  -  `/departments`
 
 `GET /`, `POST /`, `PUT /:id`, `DELETE /:id` (managed under the `settings` permission).
 
-### OPD / IPD — `/opd`, `/admissions`, `/prescriptions`
+### OPD / IPD  -  `/opd`, `/admissions`, `/prescriptions`
 
 - `GET|POST /opd/visits`, `GET|PUT /opd/visits/:id`
 - `GET|POST /admissions`, `GET|PUT /admissions/:id`, `POST /admissions/:id/transfer`, `POST /admissions/:id/discharge`
 - `GET|POST /prescriptions`, `GET /prescriptions/:id`, `PATCH /prescriptions/:id/cancel`, `POST /prescriptions/:id/dispense`
 
-### Beds & wards — `/wards`, `/rooms`, `/beds`
+### Beds & wards  -  `/wards`, `/rooms`, `/beds`
 
 CRUD on each, plus `GET /beds/availability`.
 
-### Pharmacy — `/pharmacy`
+### Pharmacy  -  `/pharmacy`
 
 Medicines CRUD, `POST /medicines/:id/stock`, `GET /medicines/alerts`, `GET /stock-movements`,
 suppliers CRUD, purchases list/create/get.
 
-### Laboratory — `/lab`
+### Laboratory  -  `/lab`
 
 Tests CRUD, requests list/create/get, `GET /requests/:id/report` (PDF),
 `PATCH /requests/:id/status`, `PUT /requests/:id/items/:itemId/result`.
 
-### Billing — `/billing`
+### Billing  -  `/billing`
 
 `GET /summary`, invoices list/create/get/update, `POST /invoices/:id/payments`,
 `PATCH /invoices/:id/cancel`, `GET /invoices/:id/pdf`, `GET /payments`.
 
-### Inventory — `/inventory`
+### Inventory  -  `/inventory`
 
 Items CRUD, `GET|POST /transactions`, vendors CRUD.
 
-### Reports — `/reports`
+### Reports  -  `/reports`
 
 `GET /summary`, `GET /patients-trend`, `GET /revenue-trend`, `GET /departments`, `GET /doctors`,
 `GET /export?type=patients|revenue|departments|doctors&format=pdf|excel&from=…&to=…&groupBy=day|month|year`.
 
-### Settings — `/settings`
+### Settings  -  `/settings`
 
 `GET|PUT /hospital`, `GET|PUT /permissions`, `GET /roles`,
 `GET /audit-logs`, `GET /audit-logs/filters`, `GET /backup` (JSON download).
@@ -472,7 +472,7 @@ All demo accounts use the password **`Password@123`**.
 
 The seed also creates additional doctors and nurses, departments, 14 patients, doctor schedules, appointments, wards/rooms/beds, admissions, OPD visits, prescriptions, medicines, suppliers, purchases, lab tests/requests, invoices/payments, inventory items/vendors/transactions, shifts, attendance, hospital settings, the permission matrix and initial audit events.
 
-Seed data is idempotent in structure but intended for fresh databases. Re-running `db:seed` on an already seeded database will fail on unique constraints — use `db:reset` first.
+Seed data is idempotent in structure but intended for fresh databases. Re-running `db:seed` on an already seeded database will fail on unique constraints  -  use `db:reset` first.
 
 ---
 
@@ -514,12 +514,18 @@ Before deploying: change `JWT_SECRET`, use a dedicated database user, enable TLS
 
 ## Design system
 
-- **Palette** — evergreen `#082f2a` (navigation/hero), bone `#f4f6f0` (canvas), white panels, lime `#bef264` accents, slate neutrals, semantic green/amber/rose/blue tones.
-- **Type** — Manrope for UI and headings, DM Mono for codes, currency figures and timestamps.
-- **Surfaces** — 20–28px radii, hairline slate borders, soft layered shadows, subtle grid-paper texture on dark panels.
-- **Motion** — `fade-up` page entrance, hover lift on cards, 150–250ms transitions.
-- **Data display** — generous tables with sticky headers, monospace IDs, pill badges, inline stat strips and empty-state illustrations.
-- **Accessibility** — visible focus rings, labelled inputs, `aria-pressed` toggles, keyboard-dismissible modals, sufficient contrast on dark surfaces.
+- **Palette** - navy `#0f1a2e` (navigation/hero), canvas `#f6f8fc` (workspace), white panels, blue `#3b74f6` primary accent, teal/cyan support accents, semantic green/amber/rose/blue states.
+- **Type** - Manrope for UI/body and DM Sans for display headings, with system fallbacks.
+- **Surfaces** - rounded 20-28px cards, light slate borders, soft shadows, subtle mesh/grid hero treatment on public pages.
+- **Motion** - gentle fade/hover transitions (no heavy animation).
+- **Data display** - clear tables, pill badges, stat cards, inline alerts, and readable empty states.
+- **Accessibility** - visible focus rings, labelled inputs, keyboard-dismissible modals, and good contrast on dark/navy surfaces.
+
+## Notes on this deployment
+
+- The Vercel deployment is configured for the Express API as a serverless function and serves the Vite build as static assets.
+- Patient document uploads are disabled on Vercel by default because the filesystem is ephemeral; use S3/Blob/object storage for persistent uploads in production.
+- Demo data is seeded in the production Neon database (same demo accounts/password as local seed).
 
 ---
 

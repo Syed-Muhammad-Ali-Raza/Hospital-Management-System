@@ -180,26 +180,26 @@ export default function Profile() {
         </div>
 
         <div className="space-y-5">
-          <div className="relative overflow-hidden rounded-[24px] bg-[#082f2a] p-6 text-white">
+          <div className="relative overflow-hidden rounded-[24px] bg-[#0f1a2e] p-6 text-white">
             <div className="pointer-events-none absolute inset-0 grid-paper opacity-[0.13]" />
-            <div className="pointer-events-none absolute -right-12 -top-16 h-52 w-52 rounded-full bg-lime-300/10 blur-3xl" />
+            <div className="pointer-events-none absolute -right-12 -top-16 h-52 w-52 rounded-full bg-blue-500/10 blur-3xl" />
             <div className="relative">
               <div className="flex items-center gap-4">
-                <Avatar first={user?.first_name} last={user?.last_name} size="lg" tone="lime" />
+                <Avatar first={user?.first_name} last={user?.last_name} size="lg" tone="teal" />
                 <div className="min-w-0">
                   <p className="truncate text-xl font-extrabold tracking-tight">{user?.first_name} {user?.last_name}</p>
                   <p className="text-sm text-white/50">{user?.email}</p>
-                  <Badge tone="lime" className="mt-2 bg-lime-300/15 text-lime-200 ring-lime-300/20">{roleLabel(user?.role)}</Badge>
+                  <Badge tone="teal" className="mt-2 bg-blue-500/15 text-blue-100 ring-lime-300/20">{roleLabel(user?.role)}</Badge>
                 </div>
               </div>
               <div className="mt-5 space-y-2.5 border-t border-white/10 pt-4 text-[12px] text-white/60">
-                <p className="flex items-center gap-2"><Mail className="h-3.5 w-3.5 text-lime-300/70" /> {user?.email || '—'}</p>
-                <p className="flex items-center gap-2"><Phone className="h-3.5 w-3.5 text-lime-300/70" /> {user?.phone || 'No phone on file'}</p>
-                <p className="flex items-center gap-2"><Building2 className="h-3.5 w-3.5 text-lime-300/70" /> {user?.department_name || 'No department assigned'}</p>
-                <p className="flex items-center gap-2"><CalendarDays className="h-3.5 w-3.5 text-lime-300/70" /> Joined {formatDate(user?.joined_at || user?.created_at)}</p>
+                <p className="flex items-center gap-2"><Mail className="h-3.5 w-3.5 text-blue-200/70" /> {user?.email || ' - '}</p>
+                <p className="flex items-center gap-2"><Phone className="h-3.5 w-3.5 text-blue-200/70" /> {user?.phone || 'No phone on file'}</p>
+                <p className="flex items-center gap-2"><Building2 className="h-3.5 w-3.5 text-blue-200/70" /> {user?.department_name || 'No department assigned'}</p>
+                <p className="flex items-center gap-2"><CalendarDays className="h-3.5 w-3.5 text-blue-200/70" /> Joined {formatDate(user?.joined_at || user?.created_at)}</p>
               </div>
               <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4 text-[10px] font-bold uppercase tracking-wider text-white/35">
-                <span>ID {user?.employee_id || '—'}</span>
+                <span>ID {user?.employee_id || ' - '}</span>
                 <span>{user?.specialization || 'Care team member'}</span>
               </div>
             </div>
@@ -220,7 +220,7 @@ export default function Profile() {
                 <div key={entry.id} className="flex items-start gap-3 rounded-xl border border-slate-100 px-3 py-2.5">
                   <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-slate-50 text-slate-400"><Clock3 className="h-3.5 w-3.5" /></span>
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-bold text-slate-700">{titleCase(entry.action)} · <span className="text-slate-500">{titleCase(entry.module)}</span></p>
+                    <p className="text-xs font-bold text-slate-700">{titleCase(entry.action)} - <span className="text-slate-500">{titleCase(entry.module)}</span></p>
                     <p className="mt-0.5 truncate text-[10px] text-slate-400">{entry.details?.message || formatDateTime(entry.created_at)}</p>
                   </div>
                   <span className="shrink-0 text-[10px] font-semibold text-slate-400">{formatDateTime(entry.created_at)}</span>

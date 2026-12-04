@@ -158,9 +158,9 @@ export default function Beds() {
 
       <div className="mb-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Total beds" value={totals.total} icon={BedDouble} tone="teal" footer={<span className="text-slate-400">across active wards</span>} />
-        <StatCard label="Available" value={totals.available} icon={DoorOpen} tone="lime" footer={<span className="text-slate-400">ready for admission</span>} />
+        <StatCard label="Available" value={totals.available} icon={DoorOpen} tone="teal" footer={<span className="text-slate-400">ready for admission</span>} />
         <StatCard label="Occupied" value={totals.occupied} icon={UserRound} tone="rose" footer={<span className="text-slate-400">active inpatients</span>} />
-        <StatCard label="Out of service" value={totals.maintenance + totals.reserved} icon={Wind} tone="amber" footer={<span className="text-slate-400">{totals.maintenance} maintenance · {totals.reserved} reserved</span>} />
+        <StatCard label="Out of service" value={totals.maintenance + totals.reserved} icon={Wind} tone="amber" footer={<span className="text-slate-400">{totals.maintenance} maintenance - {totals.reserved} reserved</span>} />
       </div>
 
       <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
@@ -203,10 +203,10 @@ export default function Beds() {
                 <div key={wardName} className="panel overflow-hidden">
                   <div className="flex flex-col gap-2 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex items-center gap-3">
-                      <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#082f2a] text-lime-300"><Building2 className="h-4 w-4" /></span>
+                      <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#0f1a2e] text-blue-300"><Building2 className="h-4 w-4" /></span>
                       <div>
                         <h3 className="text-sm font-extrabold text-slate-900">{wardName}</h3>
-                        <p className="text-[11px] text-slate-400">{titleCase(ward?.ward_type)} · Floor {ward?.floor || '—'} · {wardBeds.length} beds</p>
+                        <p className="text-[11px] text-slate-400">{titleCase(ward?.ward_type)} - Floor {ward?.floor || ' - '} - {wardBeds.length} beds</p>
                       </div>
                     </div>
                     <div className="flex gap-2 text-[10px] font-extrabold">
@@ -230,7 +230,7 @@ export default function Beds() {
                       >
                         <div className="flex items-start justify-between">
                           <div>
-                            <p className="text-[9px] font-extrabold uppercase tracking-wider text-slate-400">{bed.room_number} · {bed.bed_type}</p>
+                            <p className="text-[9px] font-extrabold uppercase tracking-wider text-slate-400">{bed.room_number} - {bed.bed_type}</p>
                             <p className="mt-0.5 text-sm font-extrabold text-slate-800">Bed {bed.bed_number}</p>
                           </div>
                           <Badge status={bed.status} className="!px-1.5 !py-0.5 !text-[9px]" />
@@ -254,7 +254,7 @@ export default function Beds() {
           loading={loading}
           rows={wards}
           columns={[
-            { key: 'name', label: 'Ward', render: (row) => <div className="flex items-center gap-2.5"><span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-50 text-brand-700"><Layers className="h-4 w-4" /></span><div><p className="font-bold text-slate-800">{row.name}</p><p className="text-[11px] text-slate-400">{titleCase(row.ward_type)} · Floor {row.floor || '—'}</p></div></div> },
+            { key: 'name', label: 'Ward', render: (row) => <div className="flex items-center gap-2.5"><span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-50 text-brand-700"><Layers className="h-4 w-4" /></span><div><p className="font-bold text-slate-800">{row.name}</p><p className="text-[11px] text-slate-400">{titleCase(row.ward_type)} - Floor {row.floor || ' - '}</p></div></div> },
             { key: 'room_count', label: 'Rooms', render: (row) => <span className="font-semibold">{row.room_count}</span> },
             { key: 'bed_count', label: 'Beds', render: (row) => <span className="font-semibold">{row.bed_count}</span> },
             { key: 'availability', label: 'Availability', render: (row) => <div className="flex items-center gap-2"><div className="h-1.5 w-24 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-emerald-500" style={{ width: `${row.bed_count ? (row.available_beds / row.bed_count) * 100 : 0}%` }} /></div><span className="text-[11px] font-bold text-slate-500">{row.available_beds}/{row.bed_count}</span></div> },
@@ -301,16 +301,16 @@ export default function Beds() {
           loading={loading}
           rows={filteredBeds}
           columns={[
-            { key: 'bed_number', label: 'Bed', render: (row) => <div><p className="font-bold text-slate-800">Bed {row.bed_number}</p><p className="text-[11px] text-slate-400">{row.ward_name} · Room {row.room_number}</p></div> },
+            { key: 'bed_number', label: 'Bed', render: (row) => <div><p className="font-bold text-slate-800">Bed {row.bed_number}</p><p className="text-[11px] text-slate-400">{row.ward_name} - Room {row.room_number}</p></div> },
             { key: 'bed_type', label: 'Type', render: (row) => <Badge tone="slate">{titleCase(row.bed_type)}</Badge> },
             { key: 'daily_rate', label: 'Daily rate', align: 'right', render: (row) => <span className="font-semibold">{formatCurrency(row.daily_rate)}</span> },
-            { key: 'patient_name', label: 'Patient', render: (row) => row.patient_name ? <div><p className="font-semibold text-slate-700">{row.patient_name}</p><p className="mono text-[10px] text-slate-400">{row.patient_code}</p></div> : <span className="text-slate-300">—</span> },
+            { key: 'patient_name', label: 'Patient', render: (row) => row.patient_name ? <div><p className="font-semibold text-slate-700">{row.patient_name}</p><p className="mono text-[10px] text-slate-400">{row.patient_code}</p></div> : <span className="text-slate-300"> - </span> },
             { key: 'status', label: 'Status', render: (row) => <Badge status={row.status} dot /> },
             {
               key: 'actions', label: '', align: 'right', render: (row) => can('beds', 'edit') ? (
                 <div className="flex justify-end gap-1">
                   <button type="button" onClick={() => openBed(row)} className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700"><Pencil className="h-4 w-4" /></button>
-                  <button type="button" onClick={() => setConfirm({ url: `/beds/${row.id}`, label: 'Bed', title: 'Remove bed?', description: `${row.ward_name} · Room ${row.room_number} · Bed ${row.bed_number}` })} className="rounded-lg p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-600"><Trash2 className="h-4 w-4" /></button>
+                  <button type="button" onClick={() => setConfirm({ url: `/beds/${row.id}`, label: 'Bed', title: 'Remove bed?', description: `${row.ward_name} - Room ${row.room_number} - Bed ${row.bed_number}` })} className="rounded-lg p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-600"><Trash2 className="h-4 w-4" /></button>
                 </div>
               ) : null,
             },
@@ -345,7 +345,7 @@ export default function Beds() {
 
       <Modal open={Boolean(bedModal)} onClose={() => setBedModal(null)} title={bedModal?.mode === 'edit' ? 'Edit bed' : 'Add bed'} size="md" footer={<div className="flex justify-end gap-2"><Button variant="outline" onClick={() => setBedModal(null)}>Cancel</Button><Button variant="dark" loading={saving} onClick={saveBed}>{bedModal?.mode === 'edit' ? 'Save changes' : 'Add bed'}</Button></div>}>
         <form onSubmit={saveBed} className="grid gap-4 sm:grid-cols-2">
-          <Field label="Room" required className="sm:col-span-2"><Select value={bedForm.room_id} onChange={(event) => setBedForm((current) => ({ ...current, room_id: event.target.value }))}><option value="">Select room…</option>{rooms.map((room) => <option key={room.id} value={room.id}>{room.ward_name} · Room {room.room_number}</option>)}</Select></Field>
+          <Field label="Room" required className="sm:col-span-2"><Select value={bedForm.room_id} onChange={(event) => setBedForm((current) => ({ ...current, room_id: event.target.value }))}><option value="">Select room…</option>{rooms.map((room) => <option key={room.id} value={room.id}>{room.ward_name} - Room {room.room_number}</option>)}</Select></Field>
           <Field label="Bed number" required><Input value={bedForm.bed_number} onChange={(event) => setBedForm((current) => ({ ...current, bed_number: event.target.value }))} placeholder="e.g. A" required /></Field>
           <Field label="Bed type"><Input value={bedForm.bed_type} onChange={(event) => setBedForm((current) => ({ ...current, bed_type: event.target.value }))} placeholder="standard, electric, crib…" /></Field>
           <Field label="Daily rate"><Input type="number" min="0" step="0.01" value={bedForm.daily_rate} onChange={(event) => setBedForm((current) => ({ ...current, daily_rate: event.target.value }))} /></Field>

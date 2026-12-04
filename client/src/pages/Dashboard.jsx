@@ -71,25 +71,25 @@ export default function Dashboard() {
 
   return (
     <div className="animate-fade-up">
-      <div className="relative mb-6 overflow-hidden rounded-[26px] bg-[#082f2a] px-6 py-7 text-white sm:px-8">
+      <div className="relative mb-6 overflow-hidden rounded-[26px] bg-[#0f1a2e] px-6 py-7 text-white sm:px-8">
         <div className="pointer-events-none absolute inset-0 grid-paper opacity-[0.12]" />
         <div className="pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full bg-teal-400/15 blur-3xl" />
-        <div className="pointer-events-none absolute bottom-0 right-24 h-40 w-40 rounded-full bg-lime-300/10 blur-2xl" />
+        <div className="pointer-events-none absolute bottom-0 right-24 h-40 w-40 rounded-full bg-blue-500/10 blur-2xl" />
         <div className="relative flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between">
           <div>
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-lime-300/80">
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-blue-200/80">
               {new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
             </p>
             <h1 className="mt-2 text-[28px] font-extrabold leading-tight tracking-[-0.035em] sm:text-[34px]">
               {greeting}, {user?.first_name}.
             </h1>
             <p className="mt-2 max-w-xl text-sm leading-6 text-white/55">
-              Here is the pulse of Syed Medical Core today — {formatNumber(stats.today_appointments)} appointments, {formatNumber(stats.active_admissions)} inpatients and {formatNumber(stats.pending_lab_reports)} diagnostics in progress.
+              Here is the pulse of Syed Medical Core today  -  {formatNumber(stats.today_appointments)} appointments, {formatNumber(stats.active_admissions)} inpatients and {formatNumber(stats.pending_lab_reports)} diagnostics in progress.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
             {can('patients', 'create') ? (
-              <Link to="/patients?new=1"><Button variant="lime" icon={Plus}>New patient</Button></Link>
+              <Link to="/patients?new=1"><Button variant="accent" icon={Plus}>New patient</Button></Link>
             ) : null}
             {can('appointments', 'create') ? (
               <Link to="/appointments?new=1"><Button variant="outline" icon={CalendarCheck2} className="border-white/15 bg-white/[0.06] text-white hover:bg-white/10">Book appointment</Button></Link>
@@ -100,7 +100,7 @@ export default function Dashboard() {
           </div>
         </div>
         <div className="relative mt-6 flex flex-wrap items-center gap-x-7 gap-y-2 border-t border-white/10 pt-4 text-[11px] font-semibold text-white/45">
-          <span className="inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-lime-300" /> All clinical services operational</span>
+          <span className="inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-blue-500" /> All clinical services operational</span>
           <span className="inline-flex items-center gap-1.5"><Clock3 className="h-3.5 w-3.5" /> Last sync {new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}</span>
           <span className="inline-flex items-center gap-1.5"><BedDouble className="h-3.5 w-3.5" /> Bed occupancy {occupancy}%</span>
         </div>
@@ -109,7 +109,7 @@ export default function Dashboard() {
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Active patients" value={formatNumber(stats.total_patients)} icon={Users} tone="teal" footer={<><span className="inline-flex items-center gap-1 font-bold text-emerald-600"><ArrowUpRight className="h-3.5 w-3.5" /> Live registry</span><span className="text-slate-400">across all departments</span></>} />
         <StatCard label="Today’s appointments" value={formatNumber(stats.today_appointments)} icon={CalendarCheck2} tone="sky" footer={<><span className="font-bold text-slate-700">{appointments.filter((item) => item.status === 'completed').length} completed</span><span className="text-slate-400">of today’s schedule</span></>} />
-        <StatCard label="Revenue today" value={formatCurrency(stats.revenue_today)} icon={Wallet} tone="lime" footer={<><span className="font-bold text-slate-700">{formatNumber(stats.outstanding_invoices)} open invoices</span><span className="text-slate-400">· {formatCurrency(stats.outstanding_amount)} due</span></>} />
+        <StatCard label="Revenue today" value={formatCurrency(stats.revenue_today)} icon={Wallet} tone="teal" footer={<><span className="font-bold text-slate-700">{formatNumber(stats.outstanding_invoices)} open invoices</span><span className="text-slate-400">· {formatCurrency(stats.outstanding_amount)} due</span></>} />
         <StatCard label="Beds available" value={`${stats.available_beds}/${stats.total_beds}`} icon={BedDouble} tone="amber" footer={<><span className="font-bold text-slate-700">{stats.active_admissions} admitted</span><span className="text-slate-400">· {occupancy}% occupancy</span></>} />
       </div>
 
@@ -165,7 +165,7 @@ export default function Dashboard() {
           </div>
           <div className="mt-2 flex items-center gap-4 text-[11px] font-semibold text-slate-500">
             <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-sky-500" /> Appointments</span>
-            <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-lime-500" /> New patients</span>
+            <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-teal-400" /> New patients</span>
           </div>
         </div>
       </div>
@@ -240,7 +240,7 @@ function QuickCard({ icon: Icon, label, value, to, module, can }) {
   if (!can(module, 'view')) return null;
   return (
     <Link to={to} className="panel group flex items-center gap-4 p-5 transition hover:-translate-y-0.5 hover:shadow-soft">
-      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#082f2a] text-lime-300">
+      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#0f1a2e] text-blue-300">
         <Icon className="h-5 w-5" />
       </span>
       <div className="min-w-0 flex-1">

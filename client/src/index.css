@@ -7,8 +7,8 @@
 :root {
   color-scheme: light;
   --ink: #10231f;
-  --bone: #f4f6f0;
-  --evergreen: #082f2a;
+  --bone: #f6f8fc;
+  --evergreen: #0f1a2e;
 }
 
 * {
@@ -27,7 +27,7 @@ body {
 
 ::selection {
   background: #bef264;
-  color: #082f2a;
+  color: #0f1a2e;
 }
 
 @layer components {
@@ -86,18 +86,18 @@ body {
   animation: pulse-soft 2.4s ease-in-out infinite;
 }
 
-.sidebar-grain {
+.sidebar-surface {
   background-image:
     radial-gradient(circle at 15% 10%, rgba(190, 242, 100, 0.12), transparent 30%),
     radial-gradient(circle at 90% 80%, rgba(52, 211, 153, 0.10), transparent 35%),
-    linear-gradient(180deg, #082f2a 0%, #062521 100%);
+    linear-gradient(180deg, #0f1a2e 0%, #0b1424 100%);
 }
 
 .login-glow {
   background:
     radial-gradient(circle at 72% 18%, rgba(190, 242, 100, 0.20), transparent 32%),
     radial-gradient(circle at 20% 72%, rgba(45, 212, 191, 0.18), transparent 34%),
-    linear-gradient(145deg, #052e2a 0%, #0a4a40 55%, #062521 100%);
+    linear-gradient(145deg, #0b1220 0%, #1a2f52 55%, #0b1424 100%);
 }
 
 .grid-paper {

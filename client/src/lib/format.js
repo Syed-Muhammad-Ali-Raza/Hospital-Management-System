@@ -17,21 +17,21 @@ export function formatNumber(value) {
   return new Intl.NumberFormat('en-US').format(Number(value || 0));
 }
 
-export function formatDate(value, fallback = '—') {
+export function formatDate(value, fallback = ' - ') {
   if (!value) return fallback;
   const date = new Date(String(value).length === 10 ? `${value}T12:00:00` : value);
   if (Number.isNaN(date.getTime())) return fallback;
   return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
-export function formatDateShort(value, fallback = '—') {
+export function formatDateShort(value, fallback = ' - ') {
   if (!value) return fallback;
   const date = new Date(String(value).length === 10 ? `${value}T12:00:00` : value);
   if (Number.isNaN(date.getTime())) return fallback;
   return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 }
 
-export function formatTime(value, fallback = '—') {
+export function formatTime(value, fallback = ' - ') {
   if (!value) return fallback;
   const [hours, minutes] = String(value).slice(0, 5).split(':').map(Number);
   if (Number.isNaN(hours)) return fallback;
@@ -40,7 +40,7 @@ export function formatTime(value, fallback = '—') {
   return date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
 }
 
-export function formatDateTime(value, fallback = '—') {
+export function formatDateTime(value, fallback = ' - ') {
   if (!value) return fallback;
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return fallback;
@@ -61,18 +61,18 @@ export function dateInputDaysAgo(days) {
 }
 
 export function initials(first, last) {
-  return `${String(first || '').charAt(0)}${String(last || '').charAt(0)}`.toUpperCase() || '—';
+  return `${String(first || '').charAt(0)}${String(last || '').charAt(0)}`.toUpperCase() || ' - ';
 }
 
 export function fullName(person) {
-  if (!person) return '—';
-  return `${person.first_name || ''} ${person.last_name || ''}`.trim() || person.name || '—';
+  if (!person) return ' - ';
+  return `${person.first_name || ''} ${person.last_name || ''}`.trim() || person.name || ' - ';
 }
 
 export function calcAge(dateOfBirth) {
-  if (!dateOfBirth) return '—';
+  if (!dateOfBirth) return ' - ';
   const dob = new Date(String(dateOfBirth).slice(0, 10));
-  if (Number.isNaN(dob.getTime())) return '—';
+  if (Number.isNaN(dob.getTime())) return ' - ';
   const diff = Date.now() - dob.getTime();
   return `${Math.max(0, Math.floor(diff / (365.25 * 24 * 60 * 60 * 1000)))} yrs`;
 }
@@ -87,7 +87,7 @@ export function roleLabel(role) {
     lab_technician: 'Lab Technician',
     accountant: 'Accountant',
   };
-  return labels[role] || role || '—';
+  return labels[role] || role || ' - ';
 }
 
 export function titleCase(value) {

@@ -186,7 +186,7 @@ export default function Billing() {
         reference: paymentForm.reference || null,
         notes: paymentForm.notes || null,
       });
-      toast.success(`Payment recorded · receipt ${response.data.data.receipt_no}`);
+      toast.success(`Payment recorded - receipt ${response.data.data.receipt_no}`);
       await refreshDetail(detail.id);
       setPaymentForm(emptyPayment);
       loadInvoices();
@@ -268,9 +268,9 @@ export default function Billing() {
 
       <div className="mb-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Billed in view" value={formatCurrency(stats.billed)} icon={Receipt} tone="teal" footer={<span className="text-slate-400">matching current filters</span>} />
-        <StatCard label="Collected in view" value={formatCurrency(stats.paid)} icon={Wallet} tone="lime" footer={<span className="text-slate-400">payments against these invoices</span>} />
+        <StatCard label="Collected in view" value={formatCurrency(stats.paid)} icon={Wallet} tone="teal" footer={<span className="text-slate-400">payments against these invoices</span>} />
         <StatCard label="Outstanding" value={formatCurrency(stats.outstanding)} icon={TrendingUp} tone="rose" footer={<span className="text-slate-400">still to collect</span>} />
-        <StatCard label="Invoices" value={pagination?.total ?? '—'} icon={FileText} tone="amber" footer={<span className="text-slate-400">matching current filters</span>} />
+        <StatCard label="Invoices" value={pagination?.total ?? ' - '} icon={FileText} tone="amber" footer={<span className="text-slate-400">matching current filters</span>} />
       </div>
 
       <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
@@ -319,10 +319,10 @@ export default function Billing() {
           columns={[
             { key: 'receipt_no', label: 'Receipt', render: (row) => <span className="mono text-[11px] font-bold text-slate-600">{row.receipt_no}</span> },
             { key: 'paid_at', label: 'Date', render: (row) => <span className="text-xs font-semibold text-slate-600">{formatDateTime(row.paid_at)}</span> },
-            { key: 'patient', label: 'Patient', render: (row) => <div><p className="font-bold text-slate-800">{row.patient_name}</p><p className="mono text-[10px] text-slate-400">{row.patient_code} · {row.invoice_no}</p></div> },
+            { key: 'patient', label: 'Patient', render: (row) => <div><p className="font-bold text-slate-800">{row.patient_name}</p><p className="mono text-[10px] text-slate-400">{row.patient_code} - {row.invoice_no}</p></div> },
             { key: 'method', label: 'Method', render: (row) => <Badge tone="slate">{titleCase(row.method)}</Badge> },
-            { key: 'reference', label: 'Reference', render: (row) => <span className="text-xs text-slate-500">{row.reference || '—'}</span> },
-            { key: 'received_by_name', label: 'Received by', render: (row) => <span className="text-xs text-slate-500">{row.received_by_name || '—'}</span> },
+            { key: 'reference', label: 'Reference', render: (row) => <span className="text-xs text-slate-500">{row.reference || ' - '}</span> },
+            { key: 'received_by_name', label: 'Received by', render: (row) => <span className="text-xs text-slate-500">{row.received_by_name || ' - '}</span> },
             { key: 'amount', label: 'Amount', align: 'right', render: (row) => <span className="font-extrabold text-emerald-600">{formatCurrency(row.amount)}</span> },
           ]}
           empty={{ title: 'No payments recorded', description: 'Payments taken against invoices will appear here.' }}
@@ -333,7 +333,7 @@ export default function Billing() {
         open={Boolean(detail)}
         onClose={() => setDetail(null)}
         title={detail ? `Invoice ${detail.invoice_no}` : 'Invoice'}
-        description={detail ? `${detail.patient_name} · ${detail.patient_code} · ${formatDate(detail.invoice_date)}` : ''}
+        description={detail ? `${detail.patient_name} - ${detail.patient_code} - ${formatDate(detail.invoice_date)}` : ''}
         size="xl"
         footer={(
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
@@ -346,11 +346,11 @@ export default function Billing() {
       >
         {detailLoading ? <p className="py-10 text-center text-sm text-slate-400">Loading invoice…</p> : detail ? (
           <div className="space-y-5">
-            <div className="flex flex-wrap items-start justify-between gap-3 rounded-2xl bg-[#082f2a] p-5 text-white">
+            <div className="flex flex-wrap items-start justify-between gap-3 rounded-2xl bg-[#0f1a2e] p-5 text-white">
               <div>
-                <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-lime-300/80">Invoice total</p>
+                <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-blue-200/80">Invoice total</p>
                 <p className="mt-1 text-3xl font-extrabold tracking-tight">{formatCurrency(detail.total)}</p>
-                <p className="mt-1 text-[11px] text-white/50">Paid {formatCurrency(detail.paid_amount)} · Balance <span className="font-bold text-lime-300">{formatCurrency(detail.balance)}</span></p>
+                <p className="mt-1 text-[11px] text-white/50">Paid {formatCurrency(detail.paid_amount)} - Balance <span className="font-bold text-blue-300">{formatCurrency(detail.balance)}</span></p>
               </div>
               <div className="text-right">
                 <Badge status={detail.status} className="!bg-white/10 !text-white !ring-white/20">{titleCase(detail.status)}</Badge>
@@ -389,8 +389,8 @@ export default function Billing() {
                     {detail.payments.map((payment) => (
                       <div key={payment.id} className="flex items-center justify-between rounded-xl border border-slate-100 px-3 py-2.5">
                         <div>
-                          <p className="text-xs font-bold text-slate-700">{formatCurrency(payment.amount)} · {titleCase(payment.method)}</p>
-                          <p className="text-[10px] text-slate-400">{payment.receipt_no} · {formatDateTime(payment.paid_at)}{payment.received_by_name ? ` · ${payment.received_by_name}` : ''}</p>
+                          <p className="text-xs font-bold text-slate-700">{formatCurrency(payment.amount)} - {titleCase(payment.method)}</p>
+                          <p className="text-[10px] text-slate-400">{payment.receipt_no} - {formatDateTime(payment.paid_at)}{payment.received_by_name ? ` - ${payment.received_by_name}` : ''}</p>
                         </div>
                         <Check className="h-4 w-4 text-emerald-500" />
                       </div>
@@ -444,7 +444,7 @@ export default function Billing() {
             <Field label="Patient" required error={invoiceErrors.patient_id} className="sm:col-span-2">
               <Select value={invoiceForm.patient_id} onChange={(event) => setInvoiceForm((current) => ({ ...current, patient_id: event.target.value }))}>
                 <option value="">Select an active patient…</option>
-                {patients.map((patient) => <option key={patient.id} value={patient.id}>{fullName(patient)} · {patient.patient_code}</option>)}
+                {patients.map((patient) => <option key={patient.id} value={patient.id}>{fullName(patient)} - {patient.patient_code}</option>)}
               </Select>
             </Field>
             <Field label="Invoice date" required><Input type="date" value={invoiceForm.invoice_date} onChange={(event) => setInvoiceForm((current) => ({ ...current, invoice_date: event.target.value }))} /></Field>
@@ -486,7 +486,7 @@ export default function Billing() {
         onConfirm={cancelSelected}
         loading={cancelling}
         title="Cancel this invoice?"
-        description={cancelInvoice ? `${cancelInvoice.invoice_no} · ${formatCurrency(cancelInvoice.total)}. Only unpaid invoices can be cancelled.` : ''}
+        description={cancelInvoice ? `${cancelInvoice.invoice_no} - ${formatCurrency(cancelInvoice.total)}. Only unpaid invoices can be cancelled.` : ''}
         confirmLabel="Cancel invoice"
       />
     </div>

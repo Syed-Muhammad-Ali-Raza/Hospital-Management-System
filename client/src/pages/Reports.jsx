@@ -179,7 +179,7 @@ export default function Reports() {
       <PageHeader
         eyebrow="Insights & analytics"
         title="Reports"
-        description="A board-ready view of registrations, clinical throughput and revenue — with exportable PDF and Excel packs for any period."
+        description="A board-ready view of registrations, clinical throughput and revenue  -  with exportable PDF and Excel packs for any period."
         actions={(
           <div className="flex flex-wrap gap-2">
             <Button variant="outline" icon={FileSpreadsheet} onClick={() => { setExportType('revenue'); setExportFormat('excel'); setExportModal(true); }}>Excel pack</Button>
@@ -188,12 +188,12 @@ export default function Reports() {
         )}
       />
 
-      <section className="relative mb-5 overflow-hidden rounded-[24px] bg-[#082f2a] p-5 text-white sm:p-6">
+      <section className="relative mb-5 overflow-hidden rounded-[24px] bg-[#0f1a2e] p-5 text-white sm:p-6">
         <div className="pointer-events-none absolute inset-0 grid-paper opacity-[0.13]" />
         <div className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-teal-400/15 blur-3xl" />
         <div className="relative flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
           <div>
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-lime-300/80">Reporting period</p>
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-blue-200/80">Reporting period</p>
             <div className="mt-2 flex flex-wrap items-center gap-2">
               {rangePresets.map((preset) => (
                 <button
@@ -202,7 +202,7 @@ export default function Reports() {
                   onClick={preset.apply}
                   className={`rounded-full border px-3 py-1.5 text-[11px] font-bold transition ${
                     preset.label === 'Today' && from === to && from === todayInput()
-                      ? 'border-lime-300/40 bg-lime-300/15 text-lime-200'
+                      ? 'border-blue-400/40 bg-blue-500/15 text-blue-100'
                       : 'border-white/10 bg-white/[0.04] text-white/60 hover:border-white/25 hover:text-white'
                   }`}
                 >
@@ -214,15 +214,15 @@ export default function Reports() {
           <div className="flex flex-wrap items-end gap-2">
             <label className="block">
               <span className="mb-1 block text-[9px] font-extrabold uppercase tracking-wider text-white/40">From</span>
-              <input type="date" value={from} max={to} onChange={(event) => setFrom(event.target.value)} className="h-10 rounded-xl border border-white/15 bg-white/[0.06] px-3 text-xs font-bold text-white outline-none [color-scheme:dark] focus:border-lime-300/50" />
+              <input type="date" value={from} max={to} onChange={(event) => setFrom(event.target.value)} className="h-10 rounded-xl border border-white/15 bg-white/[0.06] px-3 text-xs font-bold text-white outline-none [color-scheme:dark] focus:border-blue-400/50" />
             </label>
             <label className="block">
               <span className="mb-1 block text-[9px] font-extrabold uppercase tracking-wider text-white/40">To</span>
-              <input type="date" value={to} min={from} max={todayInput()} onChange={(event) => setTo(event.target.value)} className="h-10 rounded-xl border border-white/15 bg-white/[0.06] px-3 text-xs font-bold text-white outline-none [color-scheme:dark] focus:border-lime-300/50" />
+              <input type="date" value={to} min={from} max={todayInput()} onChange={(event) => setTo(event.target.value)} className="h-10 rounded-xl border border-white/15 bg-white/[0.06] px-3 text-xs font-bold text-white outline-none [color-scheme:dark] focus:border-blue-400/50" />
             </label>
             <label className="block">
               <span className="mb-1 block text-[9px] font-extrabold uppercase tracking-wider text-white/40">Group by</span>
-              <select value={groupBy} onChange={(event) => setGroupBy(event.target.value)} className="h-10 rounded-xl border border-white/15 bg-white/[0.06] px-3 text-xs font-bold text-white outline-none focus:border-lime-300/50">
+              <select value={groupBy} onChange={(event) => setGroupBy(event.target.value)} className="h-10 rounded-xl border border-white/15 bg-white/[0.06] px-3 text-xs font-bold text-white outline-none focus:border-blue-400/50">
                 <option value="day" className="text-slate-900">Daily</option>
                 <option value="month" className="text-slate-900">Monthly</option>
                 <option value="year" className="text-slate-900">Yearly</option>
@@ -231,8 +231,8 @@ export default function Reports() {
           </div>
         </div>
         <div className="relative mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/10 pt-3 text-[11px] font-semibold text-white/40">
-          <span>Showing {formatDate(from)} — {formatDate(to)}</span>
-          <span className="inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-lime-300" /> Live data warehouse</span>
+          <span>Showing {formatDate(from)}  -  {formatDate(to)}</span>
+          <span className="inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-blue-500" /> Live data warehouse</span>
           <span className="inline-flex items-center gap-1.5"><Sparkles className="h-3.5 w-3.5" /> Figures refresh on every filter change</span>
         </div>
       </section>
@@ -240,28 +240,28 @@ export default function Reports() {
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           label="Revenue collected"
-          value={loading ? '—' : formatCurrency(summary?.revenue)}
+          value={loading ? ' - ' : formatCurrency(summary?.revenue)}
           icon={CircleDollarSign}
-          tone="lime"
+          tone="teal"
           footer={<><span className="inline-flex items-center gap-1 font-bold text-emerald-600"><ArrowUpRight className="h-3.5 w-3.5" /> Payments</span><span className="text-slate-400">received in period</span></>}
         />
         <StatCard
           label="Total billed"
-          value={loading ? '—' : formatCurrency(summary?.billed)}
+          value={loading ? ' - ' : formatCurrency(summary?.billed)}
           icon={Receipt}
           tone="teal"
           footer={<span className="text-slate-400">active invoices in period</span>}
         />
         <StatCard
           label="Outstanding"
-          value={loading ? '—' : formatCurrency(summary?.outstanding)}
+          value={loading ? ' - ' : formatCurrency(summary?.outstanding)}
           icon={TrendingUp}
           tone="rose"
           footer={<span className="text-slate-400">unpaid + partial balances</span>}
         />
         <StatCard
           label="New patients"
-          value={loading ? '—' : formatNumber(summary?.new_patients)}
+          value={loading ? ' - ' : formatNumber(summary?.new_patients)}
           icon={UserPlus}
           tone="sky"
           footer={<><span className="font-bold text-slate-700">{formatNumber(summary?.total_patients)} total</span><span className="text-slate-400">active registry</span></>}
@@ -275,7 +275,7 @@ export default function Reports() {
               <item.icon className="h-4 w-4" />
             </span>
             <div className="min-w-0">
-              <p className="text-lg font-extrabold leading-none tracking-tight text-slate-900">{loading ? '—' : formatNumber(item.value)}</p>
+              <p className="text-lg font-extrabold leading-none tracking-tight text-slate-900">{loading ? ' - ' : formatNumber(item.value)}</p>
               <p className="mt-1 truncate text-[10px] font-bold uppercase tracking-wider text-slate-400">{item.label}</p>
               {item.hint ? <p className="text-[10px] text-slate-400">{item.hint}</p> : null}
             </div>
@@ -354,7 +354,7 @@ export default function Reports() {
           <div className="mt-3 rounded-2xl bg-slate-50 px-3.5 py-3">
             <p className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Net registry change</p>
             <p className="mt-0.5 text-sm font-extrabold text-slate-800">
-              {formatNumber(summary?.new_patients)} new {summary?.new_patients === 1 ? 'patient' : 'patients'} in {formatDate(from)} — {formatDate(to)}
+              {formatNumber(summary?.new_patients)} new {summary?.new_patients === 1 ? 'patient' : 'patients'} in {formatDate(from)}  -  {formatDate(to)}
             </p>
           </div>
         </div>
@@ -433,7 +433,7 @@ export default function Reports() {
                   <Avatar first={row.doctor?.split(' ')[0]} last={row.doctor?.split(' ')[1]} size="sm" tone="sky" />
                   <div>
                     <p className="font-bold text-slate-800">Dr. {row.doctor}</p>
-                    <p className="text-[10px] text-slate-400">{row.department || 'General'}{row.specialization ? ` · ${row.specialization}` : ''}</p>
+                    <p className="text-[10px] text-slate-400">{row.department || 'General'}{row.specialization ? ` - ${row.specialization}` : ''}</p>
                   </div>
                 </div>
               ),
@@ -452,7 +452,7 @@ export default function Reports() {
         open={exportModal}
         onClose={() => setExportModal(false)}
         title="Export report pack"
-        description={`Reporting period ${formatDate(from)} — ${formatDate(to)}`}
+        description={`Reporting period ${formatDate(from)}  -  ${formatDate(to)}`}
         size="lg"
         footer={(
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">

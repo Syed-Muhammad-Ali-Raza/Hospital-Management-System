@@ -257,7 +257,7 @@ export default function Opd() {
   const admissionColumns = [
     { key: 'admission_no', label: 'Admission', render: (row) => <span className="mono text-[11px] font-semibold text-slate-500">{row.admission_no}</span> },
     { key: 'patient', label: 'Patient', render: (row) => <div className="flex items-center gap-2.5"><Avatar first={row.patient_name?.split(' ')[0]} last={row.patient_name?.split(' ')[1]} size="xs" tone="rose" /><div><p className="font-bold text-slate-800">{row.patient_name}</p><p className="mono text-[10px] text-slate-400">{row.patient_code}</p></div></div> },
-    { key: 'location', label: 'Location', render: (row) => <div><p className="font-semibold text-slate-700">{row.ward_name || '—'}</p><p className="text-[11px] text-slate-400">Room {row.room_number || '—'} · Bed {row.bed_number || '—'}</p></div> },
+    { key: 'location', label: 'Location', render: (row) => <div><p className="font-semibold text-slate-700">{row.ward_name || ' - '}</p><p className="text-[11px] text-slate-400">Room {row.room_number || ' - '} - Bed {row.bed_number || ' - '}</p></div> },
     { key: 'doctor_name', label: 'Doctor' },
     { key: 'admitted_at', label: 'Admitted', render: (row) => <span className="text-xs font-semibold text-slate-600">{formatDateTime(row.admitted_at)}</span> },
     { key: 'status', label: 'Status', render: (row) => <Badge status={row.status} dot /> },
@@ -268,7 +268,7 @@ export default function Opd() {
           <button type="button" title="Transfer bed" onClick={() => { setTransfer(row); setTransferForm({ bed_id: '', reason: '' }); }} className="rounded-lg p-2 text-slate-400 hover:bg-sky-50 hover:text-sky-600"><ArrowRightLeft className="h-4 w-4" /></button>
           <button type="button" title="Discharge" onClick={() => { setDischarge(row); setDischargeForm({ discharge_summary: '', diagnosis: row.diagnosis || '' }); }} className="rounded-lg p-2 text-slate-400 hover:bg-emerald-50 hover:text-emerald-600"><DoorOpen className="h-4 w-4" /></button>
         </div>
-      ) : <span className="text-[11px] text-slate-400">{row.status === 'discharged' ? formatDate(row.discharged_at) : '—'}</span>,
+      ) : <span className="text-[11px] text-slate-400">{row.status === 'discharged' ? formatDate(row.discharged_at) : ' - '}</span>,
     },
   ];
 
@@ -289,7 +289,7 @@ export default function Opd() {
       <div className="mb-5 grid gap-4 sm:grid-cols-3">
         <StatCard label="Consultations" value={visits.length} icon={Stethoscope} tone="teal" footer={<span className="text-slate-400">in the loaded visit log</span>} />
         <StatCard label="Inpatients" value={activeAdmissions} icon={BedDouble} tone="sky" footer={<span className="text-slate-400">currently admitted</span>} />
-        <StatCard label="Beds ready" value={availableBeds.length} icon={HeartPulse} tone="lime" footer={<span className="text-slate-400">available across wards</span>} />
+        <StatCard label="Beds ready" value={availableBeds.length} icon={HeartPulse} tone="teal" footer={<span className="text-slate-400">available across wards</span>} />
       </div>
 
       <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
@@ -330,7 +330,7 @@ export default function Opd() {
             <Field label="Patient" required error={visitErrors.patient_id} className="sm:col-span-2">
               <Select value={visitForm.patient_id} onChange={(event) => setVisitForm((current) => ({ ...current, patient_id: event.target.value }))}>
                 <option value="">Select an active patient…</option>
-                {patients.map((patient) => <option key={patient.id} value={patient.id}>{fullName(patient)} · {patient.patient_code}</option>)}
+                {patients.map((patient) => <option key={patient.id} value={patient.id}>{fullName(patient)} - {patient.patient_code}</option>)}
               </Select>
             </Field>
             <Field label="Visit date" required error={visitErrors.visit_date}>
@@ -351,7 +351,7 @@ export default function Opd() {
           </div>
 
           <section>
-            <SectionHeading icon={Thermometer} title="Vital signs" description="Optional — recorded at triage." />
+            <SectionHeading icon={Thermometer} title="Vital signs" description="Optional  -  recorded at triage." />
             <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
               <Field label="BP systolic"><Input type="number" value={visitForm.systolic} onChange={(event) => setVisitForm((current) => ({ ...current, systolic: event.target.value }))} placeholder="120" /></Field>
               <Field label="BP diastolic"><Input type="number" value={visitForm.diastolic} onChange={(event) => setVisitForm((current) => ({ ...current, diastolic: event.target.value }))} placeholder="80" /></Field>
@@ -387,7 +387,7 @@ export default function Opd() {
                         <div className="sm:col-span-4">
                           <Select value={item.medicine_id} onChange={(event) => setVisitForm((current) => ({ ...current, items: current.items.map((entry, entryIndex) => entryIndex === index ? { ...entry, medicine_id: event.target.value } : entry) }))}>
                             <option value="">Select medicine…</option>
-                            {medicines.map((medicine) => <option key={medicine.id} value={medicine.id}>{medicine.name}{medicine.strength ? ` ${medicine.strength}` : ''} · {medicine.stock_quantity} in stock</option>)}
+                            {medicines.map((medicine) => <option key={medicine.id} value={medicine.id}>{medicine.name}{medicine.strength ? ` ${medicine.strength}` : ''} - {medicine.stock_quantity} in stock</option>)}
                           </Select>
                         </div>
                         <Input className="sm:col-span-2" placeholder="Dosage" value={item.dosage} onChange={(event) => setVisitForm((current) => ({ ...current, items: current.items.map((entry, entryIndex) => entryIndex === index ? { ...entry, dosage: event.target.value } : entry) }))} />
@@ -414,15 +414,15 @@ export default function Opd() {
         open={Boolean(detail)}
         onClose={() => setDetail(null)}
         title={detail ? `Consultation ${detail.visit_no}` : ''}
-        description={detail ? `${detail.patient_name} · ${formatDate(detail.visit_date)} · ${detail.doctor_name}` : ''}
+        description={detail ? `${detail.patient_name} - ${formatDate(detail.visit_date)} - ${detail.doctor_name}` : ''}
         size="lg"
         footer={<div className="flex justify-end"><Button variant="outline" onClick={() => setDetail(null)}>Close</Button></div>}
       >
         {detail ? (
           <div className="space-y-5">
             <div className="grid gap-3 sm:grid-cols-2">
-              <InlineStat label="Chief complaint" value={detail.chief_complaint || '—'} />
-              <InlineStat label="Diagnosis" value={detail.diagnosis || '—'} />
+              <InlineStat label="Chief complaint" value={detail.chief_complaint || ' - '} />
+              <InlineStat label="Diagnosis" value={detail.diagnosis || ' - '} />
               <InlineStat label="Fee" value={formatCurrency(detail.fee)} />
               <InlineStat label="Status" value={titleCase(detail.status)} />
             </div>
@@ -454,7 +454,7 @@ export default function Opd() {
                   <div className="mt-2 space-y-1">
                     {(prescription.items || []).map((item) => (
                       <p key={item.id} className="text-xs text-slate-600">
-                        <span className="font-bold text-slate-800">{item.medicine_name}</span> · {item.dosage || '—'} · {item.frequency || '—'} · {item.duration_days} days · Qty {item.quantity}
+                        <span className="font-bold text-slate-800">{item.medicine_name}</span> - {item.dosage || ' - '} - {item.frequency || ' - '} - {item.duration_days} days - Qty {item.quantity}
                       </p>
                     ))}
                   </div>
@@ -478,7 +478,7 @@ export default function Opd() {
             <Field label="Patient" required error={admissionErrors.patient_id} className="sm:col-span-2">
               <Select value={admissionForm.patient_id} onChange={(event) => setAdmissionForm((current) => ({ ...current, patient_id: event.target.value }))}>
                 <option value="">Select an active patient…</option>
-                {patients.map((patient) => <option key={patient.id} value={patient.id}>{fullName(patient)} · {patient.patient_code}</option>)}
+                {patients.map((patient) => <option key={patient.id} value={patient.id}>{fullName(patient)} - {patient.patient_code}</option>)}
               </Select>
             </Field>
             <Field label="Responsible doctor" required error={admissionErrors.doctor_id}>
@@ -490,7 +490,7 @@ export default function Opd() {
             <Field label="Available bed" required error={admissionErrors.bed_id}>
               <Select value={admissionForm.bed_id} onChange={(event) => setAdmissionForm((current) => ({ ...current, bed_id: event.target.value }))}>
                 <option value="">Select a bed…</option>
-                {availableBeds.map((bed) => <option key={bed.id} value={bed.id}>{bed.ward_name} · Room {bed.room_number} · Bed {bed.bed_number} ({bed.bed_type})</option>)}
+                {availableBeds.map((bed) => <option key={bed.id} value={bed.id}>{bed.ward_name} - Room {bed.room_number} - Bed {bed.bed_number} ({bed.bed_type})</option>)}
               </Select>
             </Field>
             <Field label="Admission time">
@@ -515,7 +515,7 @@ export default function Opd() {
         open={Boolean(transfer)}
         onClose={() => setTransfer(null)}
         title="Transfer patient"
-        description={transfer ? `${transfer.patient_name} · currently in ${transfer.ward_name} / Bed ${transfer.bed_number}` : ''}
+        description={transfer ? `${transfer.patient_name} - currently in ${transfer.ward_name} / Bed ${transfer.bed_number}` : ''}
         size="sm"
         footer={<div className="flex justify-end gap-2"><Button variant="outline" onClick={() => setTransfer(null)}>Cancel</Button><Button variant="dark" loading={actionSaving} onClick={submitTransfer}>Confirm transfer</Button></div>}
       >
@@ -523,7 +523,7 @@ export default function Opd() {
           <Field label="Destination bed" required>
             <Select value={transferForm.bed_id} onChange={(event) => setTransferForm((current) => ({ ...current, bed_id: event.target.value }))}>
               <option value="">Select an available bed…</option>
-              {availableBeds.map((bed) => <option key={bed.id} value={bed.id}>{bed.ward_name} · Room {bed.room_number} · Bed {bed.bed_number}</option>)}
+              {availableBeds.map((bed) => <option key={bed.id} value={bed.id}>{bed.ward_name} - Room {bed.room_number} - Bed {bed.bed_number}</option>)}
             </Select>
           </Field>
           <Field label="Reason for transfer">
@@ -537,7 +537,7 @@ export default function Opd() {
         open={Boolean(discharge)}
         onClose={() => setDischarge(null)}
         title="Discharge patient"
-        description={discharge ? `${discharge.patient_name} · ${discharge.admission_no}` : ''}
+        description={discharge ? `${discharge.patient_name} - ${discharge.admission_no}` : ''}
         size="md"
         footer={<div className="flex justify-end gap-2"><Button variant="outline" onClick={() => setDischarge(null)}>Cancel</Button><Button variant="dark" loading={actionSaving} onClick={submitDischarge} icon={DoorOpen}>Discharge</Button></div>}
       >
